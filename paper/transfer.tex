@@ -1,0 +1,26 @@
+\clearpage
+\section{Transferring motion sequences to a two-pin connector}
+\label{sec:plug}
+
+We kept the Panda arm and changed the object, fixture and success test. In \op{PlugCharger-v1}, the two flat blades must approach two separate slots. A blade is 1.5\,mm wide and its slot is 2.5\,mm wide. Both a sideways shift and a small yaw error can block entry. A compliant wrist, electrical contact and retention after release are outside this test. The native test at the final tick accepts a position error up to 5\,mm and a rotation error up to 0.2 radians. The hand may still hold the part.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.485\linewidth]{../transfer/approach.jpg}\hfill
+\includegraphics[width=.485\linewidth]{../transfer/inserted.jpg}
+\caption{A selected controller at approach and after the final stroke. The same camera looks across the two blades. Blender reconstructs the measured rigid-body poses. The openings and colours make the fit visible. The task evaluator uses the simulator's pose measurements. Scene 43000000 was the first success in block and scene order. A 0.472\,mm correction gave 0.444\,mm final error, versus 17.328\,mm with a neutral command. On the first failure (43000044), the fingers closed to zero width and the error was 109.59\,mm.}
+\end{figure}
+
+\paragraph{What was available before search?}
+For each of the 24 insertion and 24 hook runs we took the validation winner of \ours{} and removed object-specific coordinates. The 48 records reduced to three pairs of command sequence and relative movement time. The two insertion routines, \op{ASCPWF} (21) and \op{ASCPWWF} (3), add two ticks to each motion and pause once or twice. The hook routine \op{ASCAHPF} (24) uses nominal timing. It lifts the part and transports it above the approach point. The interpreter computes new grasp and goal coordinates on every episode. All three searches use the same connector-specific code.
+
+\paragraph{Seeing the blades.}
+An overhead depth view gives the housing and fixture frames. A second simulated depth camera looks upwards from the table. At approach, the controller estimates the height of the blades from the gripper pose. For each blade it takes the less occluded edge of a point strip 37--46\,mm in front of the fixture. It averages the two estimated lateral offsets and shifts the approach and end points by up to 2\,mm. It skips correction when either blade has insufficient support. The adjustment takes nine ticks. We spent 249 development executions on an initial 25 trials, 32 inspection captures and four checks of 48 configurations. We used some of the source routes during development. This design tests reuse on a known target with new scenes.
+
+\paragraph{Equal budgets.}
+Library starts from the three archived routines. Cold samples three distinct routes without replacement. Span covers a direct route, a lift and carry, and one partial transfer. Cold and Span draw initial timing offsets of zero or two ticks. A generation evaluates three programs on four training scenes and its leader on eight validation scenes. The next population keeps that leader and changes the route in one child and a numerical setting in the other. Options include a grasp shift of $-3,0,+3$\,mm and extra durations of $0,2,4$ ticks. Ranking favours success count, then smaller summed distance and shorter execution. Ties retain the earlier entry. Each of 16 blocks uses fresh training scenes and reuses its own validation set over four generations.
+
+\paragraph{Test allocation.}
+We committed the 192 validation choices and 18 controls before evaluating 96 shared test configurations. Repeated choices count against every budget. Caching reduced 3,840 training and validation requests to 2,492 executions and 20,160 test assignments to 3,360 executions of 35 distinct programs. We ran the 35 programs in reverse order on four scenes in fresh processes. The 140 checks contribute to cost only. Together with development these stages used 6,241 executions. An additional control matched movement time in 960 executions, bringing the connector total to 7,201.
+
+\input{connector_results}

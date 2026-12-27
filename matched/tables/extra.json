@@ -1,0 +1,471 @@
+{
+  "main_lock": "e84a2f5894204b27ba0fb5f3c92a70f21766c426213a735be49d6ce2e62bac85",
+  "routes_lock": "bfc7954e10744e1af62e298acb0524ecfda0a81d8d26cf88abaae4f522e7ebcc",
+  "total": {
+    "route_queries": 1920,
+    "numeric_queries": 2688,
+    "calls": 144,
+    "prompt_tokens": 25856,
+    "output_tokens": 715,
+    "latency_seconds": 64.92149999999998,
+    "invalid": 0,
+    "search_calls": 2736,
+    "search_seconds": 1324.426851368742,
+    "test_queries": 6144,
+    "test_calls": 2112,
+    "test_seconds": 1123.863575936295,
+    "sensor_calls": 4224,
+    "sensor_seconds": 2240.535554499598
+  },
+  "results": {
+    "peg": {
+      "random": {
+        "n": 384,
+        "before": 296,
+        "after": 279,
+        "routes": {
+          "ASCPWFW": 2,
+          "ASCPFW": 4
+        },
+        "tuned": {
+          "pp": -4.427083333333334,
+          "interval": [
+            -10.416666666666668,
+            1.5625
+          ],
+          "wins": 20,
+          "losses": 37
+        },
+        "vs_random_before": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_random_after": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_blind_before": {
+          "pp": -0.78125,
+          "interval": [
+            -9.114583333333332,
+            6.25
+          ],
+          "wins": 17,
+          "losses": 20
+        },
+        "vs_blind_after": {
+          "pp": -2.34375,
+          "interval": [
+            -10.16276041666666,
+            5.46875
+          ],
+          "wins": 17,
+          "losses": 26
+        }
+      },
+      "blind": {
+        "n": 384,
+        "before": 299,
+        "after": 288,
+        "routes": {
+          "ASCPFW": 3,
+          "ASCPWFW": 2,
+          "ASCHPWWF": 1
+        },
+        "tuned": {
+          "pp": -2.864583333333333,
+          "interval": [
+            -8.59375,
+            3.125
+          ],
+          "wins": 16,
+          "losses": 27
+        },
+        "vs_random_before": {
+          "pp": 0.78125,
+          "interval": [
+            -6.25,
+            9.114583333333332
+          ],
+          "wins": 20,
+          "losses": 17
+        },
+        "vs_random_after": {
+          "pp": 2.34375,
+          "interval": [
+            -5.46875,
+            10.1627604166661
+          ],
+          "wins": 26,
+          "losses": 17
+        },
+        "vs_blind_before": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_blind_after": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "score": {
+        "n": 384,
+        "before": 297,
+        "after": 280,
+        "routes": {
+          "ASCPFW": 3,
+          "ASCPWF": 1,
+          "ASCHPWF": 1,
+          "ASCPWFW": 1
+        },
+        "tuned": {
+          "pp": -4.427083333333334,
+          "interval": [
+            -9.895833333333332,
+            0.78125
+          ],
+          "wins": 12,
+          "losses": 29
+        },
+        "vs_random_before": {
+          "pp": 0.26041666666666663,
+          "interval": [
+            -7.291666666666667,
+            8.59375
+          ],
+          "wins": 20,
+          "losses": 19
+        },
+        "vs_random_after": {
+          "pp": 0.26041666666666663,
+          "interval": [
+            -9.375,
+            9.375
+          ],
+          "wins": 29,
+          "losses": 28
+        },
+        "vs_blind_before": {
+          "pp": -0.5208333333333333,
+          "interval": [
+            -2.34375,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 2
+        },
+        "vs_blind_after": {
+          "pp": -2.083333333333333,
+          "interval": [
+            -7.8125,
+            0.0
+          ],
+          "wins": 4,
+          "losses": 12
+        }
+      },
+      "trace": {
+        "n": 384,
+        "before": 310,
+        "after": 293,
+        "routes": {
+          "ASCPWFW": 2,
+          "ASCPWF": 2,
+          "ASCPFW": 2
+        },
+        "tuned": {
+          "pp": -4.427083333333334,
+          "interval": [
+            -9.895833333333332,
+            1.3020833333333335
+          ],
+          "wins": 17,
+          "losses": 34
+        },
+        "vs_random_before": {
+          "pp": 3.6458333333333335,
+          "interval": [
+            0.0,
+            10.416666666666668
+          ],
+          "wins": 18,
+          "losses": 4
+        },
+        "vs_random_after": {
+          "pp": 3.6458333333333335,
+          "interval": [
+            0.0,
+            10.416666666666668
+          ],
+          "wins": 19,
+          "losses": 5
+        },
+        "vs_blind_before": {
+          "pp": 2.864583333333333,
+          "interval": [
+            0.0,
+            8.333333333333332
+          ],
+          "wins": 13,
+          "losses": 2
+        },
+        "vs_blind_after": {
+          "pp": 1.3020833333333335,
+          "interval": [
+            -2.604166666666667,
+            7.03125
+          ],
+          "wins": 12,
+          "losses": 7
+        }
+      }
+    },
+    "tool": {
+      "random": {
+        "n": 384,
+        "before": 318,
+        "after": 315,
+        "routes": {
+          "ASCHPFW": 1,
+          "ASCAHPF": 2,
+          "ASCAHPFW": 1,
+          "ASCHPWWF": 2
+        },
+        "tuned": {
+          "pp": -0.78125,
+          "interval": [
+            -3.90625,
+            2.083333333333333
+          ],
+          "wins": 4,
+          "losses": 7
+        },
+        "vs_random_before": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_random_after": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_blind_before": {
+          "pp": 44.53125,
+          "interval": [
+            14.583333333333334,
+            76.04166666666666
+          ],
+          "wins": 172,
+          "losses": 1
+        },
+        "vs_blind_after": {
+          "pp": 44.53125,
+          "interval": [
+            14.583333333333334,
+            75.78125
+          ],
+          "wins": 172,
+          "losses": 1
+        }
+      },
+      "blind": {
+        "n": 384,
+        "before": 147,
+        "after": 144,
+        "routes": {
+          "ASCPFW": 2,
+          "ASCPF": 1,
+          "ASCHPWFW": 1,
+          "ASCHPFW": 1,
+          "ASCHPWWFW": 1
+        },
+        "tuned": {
+          "pp": -0.78125,
+          "interval": [
+            -3.125,
+            1.0416666666666665
+          ],
+          "wins": 1,
+          "losses": 4
+        },
+        "vs_random_before": {
+          "pp": -44.53125,
+          "interval": [
+            -76.04166666666666,
+            -14.583333333333334
+          ],
+          "wins": 1,
+          "losses": 172
+        },
+        "vs_random_after": {
+          "pp": -44.53125,
+          "interval": [
+            -75.78125,
+            -14.583333333333334
+          ],
+          "wins": 1,
+          "losses": 172
+        },
+        "vs_blind_before": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_blind_after": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "score": {
+        "n": 384,
+        "before": 147,
+        "after": 144,
+        "routes": {
+          "ASCPFW": 2,
+          "ASCPF": 1,
+          "ASCHPWFW": 1,
+          "ASCHPFW": 1,
+          "ASCHPWWFW": 1
+        },
+        "tuned": {
+          "pp": -0.78125,
+          "interval": [
+            -3.125,
+            1.0416666666666665
+          ],
+          "wins": 1,
+          "losses": 4
+        },
+        "vs_random_before": {
+          "pp": -44.53125,
+          "interval": [
+            -76.04166666666666,
+            -14.583333333333334
+          ],
+          "wins": 1,
+          "losses": 172
+        },
+        "vs_random_after": {
+          "pp": -44.53125,
+          "interval": [
+            -75.78125,
+            -14.583333333333334
+          ],
+          "wins": 1,
+          "losses": 172
+        },
+        "vs_blind_before": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "vs_blind_after": {
+          "pp": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "trace": {
+        "n": 384,
+        "before": 194,
+        "after": 190,
+        "routes": {
+          "ASCHPWFW": 3,
+          "ASCHPFW": 1,
+          "ASCPF": 2
+        },
+        "tuned": {
+          "pp": -1.0416666666666665,
+          "interval": [
+            -3.3854166666666665,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 4
+        },
+        "vs_random_before": {
+          "pp": -32.29166666666667,
+          "interval": [
+            -61.979166666666664,
+            -5.208333333333334
+          ],
+          "wins": 2,
+          "losses": 126
+        },
+        "vs_random_after": {
+          "pp": -32.55208333333333,
+          "interval": [
+            -61.979166666666664,
+            -5.208333333333334
+          ],
+          "wins": 3,
+          "losses": 128
+        },
+        "vs_blind_before": {
+          "pp": 12.239583333333332,
+          "interval": [
+            -39.84375,
+            63.802083333333336
+          ],
+          "wins": 141,
+          "losses": 94
+        },
+        "vs_blind_after": {
+          "pp": 11.979166666666668,
+          "interval": [
+            -39.84375,
+            62.760416666666664
+          ],
+          "wins": 139,
+          "losses": 93
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "historical": {
+    "pose_reset": 16320,
+    "fresh_scene": 16320,
+    "replay_and_initial": 2560,
+    "new_scenes": 1920,
+    "rewrite": 160,
+    "choose_edit": 160,
+    "transport_train": 147456,
+    "transport_val": 73728,
+    "transport_test": 36864,
+    "transport_repeat": 36864,
+    "transport_probe": 18432,
+    "transport_noise": 18432,
+    "contact_dev": 16896,
+    "contact_physical_search": 167736,
+    "contact_test": 36864,
+    "contact_diagnostics": 18432,
+    "contact_repeat": 36864,
+    "contact_cache_audit": 53448
+  },
+  "historical_subtotal": 699456,
+  "compatibility": {
+    "cross_machine_episodes": 48,
+    "field_differences": {
+      "progress": 12,
+      "notes": 1
+    },
+    "same_machine_repeats": 96
+  },
+  "runtime_checks": 144,
+  "experiments": {
+    "matched_train": 111152,
+    "matched_test": 17920,
+    "matched_reverse": 700,
+    "route_pilot_search": 2736,
+    "route_pilot_test": 2112,
+    "sensing_and_geometry": 4224
+  },
+  "experimental_subtotal": 138844,
+  "metered_simulator_executions": 838444
+}

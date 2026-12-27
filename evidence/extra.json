@@ -1,0 +1,995 @@
+{
+  "movies": {
+    "peg-success": {
+      "seed": 35003,
+      "frames": 132
+    },
+    "peg-failure": {
+      "seed": 35000,
+      "frames": 132
+    },
+    "tool-success": {
+      "seed": 75000,
+      "frames": 132
+    },
+    "tool-failure": {
+      "seed": 75001,
+      "frames": 132
+    },
+    "stack-success": {
+      "seed": 0,
+      "frames": 132
+    },
+    "pyramid-success": {
+      "seed": 0,
+      "frames": 260
+    }
+  },
+  "probe": {
+    "calls": 10,
+    "tokens": 3048,
+    "seconds": 93.41,
+    "episodes": 160,
+    "unchanged": 10,
+    "peg": {
+      "parent": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "child": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "tool": {
+      "parent": [
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "child": [
+        2,
+        2,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "choices": {
+    "calls": 10,
+    "tokens": 3781,
+    "seconds": 126.61,
+    "episodes": 160,
+    "names": {
+      "right": 1,
+      "left": 9
+    },
+    "peg": {
+      "parent": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "child": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "tool": {
+      "parent": [
+        6,
+        3,
+        3,
+        0,
+        0
+      ],
+      "child": [
+        6,
+        3,
+        3,
+        0,
+        0
+      ]
+    }
+  },
+  "peg": {
+    "uniform": {
+      "counts": {
+        "total": 175,
+        "syntax_change": 82,
+        "contact": 48,
+        "offset_changed": 35,
+        "offset_with_trace": 35
+      },
+      "final_paths": [
+        {
+          "source": 6,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 5
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            },
+            {
+              "site": "exit",
+              "offset": false,
+              "has_trace": false,
+              "child": 5
+            }
+          ]
+        },
+        {
+          "source": 15,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 6
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "exit",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 17,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 5
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            }
+          ]
+        },
+        {
+          "source": 24,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 7
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 1
+            },
+            {
+              "site": "exit",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 36,
+          "edits": [
+            {
+              "site": "exit",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 7
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 6
+            }
+          ]
+        }
+      ],
+      "final_with_trace_offset": 4
+    },
+    "local": {
+      "counts": {
+        "total": 175,
+        "syntax_change": 89,
+        "contact": 13,
+        "offset_changed": 7,
+        "offset_with_trace": 7
+      },
+      "final_paths": [
+        {
+          "source": 6,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 13,
+          "edits": [
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 7
+            }
+          ]
+        },
+        {
+          "source": 17,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 2
+            },
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 7
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 5
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 31,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 32,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "exit",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        }
+      ],
+      "final_with_trace_offset": 3
+    },
+    "guided": {
+      "counts": {
+        "total": 175,
+        "syntax_change": 87,
+        "contact": 17,
+        "offset_changed": 11,
+        "offset_with_trace": 11
+      },
+      "final_paths": [
+        {
+          "source": 6,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 3
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 13,
+          "edits": [
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 7
+            }
+          ]
+        },
+        {
+          "source": 17,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 2
+            },
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 7
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 5
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 31,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 38,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 7
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            }
+          ]
+        }
+      ],
+      "final_with_trace_offset": 3
+    }
+  },
+  "tool": {
+    "uniform": {
+      "counts": {
+        "total": 175,
+        "syntax_change": 90,
+        "contact": 47,
+        "offset_changed": 35,
+        "offset_with_trace": 34
+      },
+      "final_paths": [
+        {
+          "source": 2,
+          "edits": [
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            }
+          ]
+        },
+        {
+          "source": 11,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 21,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 1
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            }
+          ]
+        },
+        {
+          "source": 27,
+          "edits": [
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "exit",
+              "offset": false,
+              "has_trace": false,
+              "child": 5
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 37,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            }
+          ]
+        }
+      ],
+      "final_with_trace_offset": 2
+    },
+    "local": {
+      "counts": {
+        "total": 175,
+        "syntax_change": 83,
+        "contact": 57,
+        "offset_changed": 41,
+        "offset_with_trace": 41
+      },
+      "final_paths": [
+        {
+          "source": 2,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 6
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 7
+            }
+          ]
+        },
+        {
+          "source": 11,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 21,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 4
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 27,
+          "edits": [
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 34,
+          "edits": [
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 7
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            }
+          ]
+        }
+      ],
+      "final_with_trace_offset": 3
+    },
+    "guided": {
+      "counts": {
+        "total": 175,
+        "syntax_change": 86,
+        "contact": 54,
+        "offset_changed": 38,
+        "offset_with_trace": 37
+      },
+      "final_paths": [
+        {
+          "source": 2,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 2
+            },
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            }
+          ]
+        },
+        {
+          "source": 11,
+          "edits": [
+            {
+              "site": "elite",
+              "offset": false,
+              "has_trace": false,
+              "child": 0
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 21,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "syntax",
+              "offset": false,
+              "has_trace": false,
+              "child": 1
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 7
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            }
+          ]
+        },
+        {
+          "source": 27,
+          "edits": [
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "acquire",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            }
+          ]
+        },
+        {
+          "source": 37,
+          "edits": [
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 4
+            },
+            {
+              "site": "contact",
+              "offset": true,
+              "has_trace": true,
+              "child": 5
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 6
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 3
+            },
+            {
+              "site": "carry",
+              "offset": false,
+              "has_trace": false,
+              "child": 2
+            }
+          ]
+        }
+      ],
+      "final_with_trace_offset": 3
+    }
+  }
+}

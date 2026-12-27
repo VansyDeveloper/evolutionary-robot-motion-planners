@@ -1,0 +1,19 @@
+{
+  "child": {
+    "ops": "ASCPFROWHASC",
+    "y": -3,
+    "z": 0,
+    "grasp": 0,
+    "lift": 0,
+    "slow": 0,
+    "retry": false,
+    "servo": false
+  },
+  "text": "pick approach stroke withdraw drop wait transfer pick bias -3 0",
+  "usage": {
+    "prompt_tokens": 291,
+    "completion_tokens": 13,
+    "total_tokens": 304
+  },
+  "seconds": 7.412318994291127
+}

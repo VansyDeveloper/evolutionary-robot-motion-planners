@@ -1,0 +1,35 @@
+[
+  {
+    "skill": {
+      "ops": "ASCPWF",
+      "slow": 2,
+      "grasp": 0,
+      "servo": true
+    },
+    "example": "peg-00",
+    "source_validation": 28,
+    "count": 21
+  },
+  {
+    "skill": {
+      "ops": "ASCPWWF",
+      "slow": 2,
+      "grasp": 0,
+      "servo": true
+    },
+    "example": "peg-17",
+    "source_validation": 27,
+    "count": 3
+  },
+  {
+    "skill": {
+      "ops": "ASCAHPF",
+      "slow": 0,
+      "grasp": 0,
+      "servo": true
+    },
+    "example": "tool-00",
+    "source_validation": 30,
+    "count": 24
+  }
+]

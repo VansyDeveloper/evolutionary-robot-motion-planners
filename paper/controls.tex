@@ -1,0 +1,35 @@
+\section{Giving competing searches the same starting point}
+\label{sec:matched}
+The first comparison changed the program template and the mutation rule together. We next asked whether the pattern of local edits matters once the search has a good starting point. Before running the comparison, we specified the methods, shared scenes, number of runs, analysis and one primary contrast for the two tasks. The original record is in \op{evidence/protocols.zip}.
+
+\paragraph{Design.}
+We returned to insertion and retrieval, the two tasks with the largest gaps to Uniform. We kept the original interpreter, task definitions and budget. We used the first 12 archived starting populations per task, new training and validation scenes and 128 further test scenes per task. The same bank supplies both comparisons, so the new test addresses transfer to unseen physical configurations conditional on this bank. The three-task estimate retains pushing.
+
+\paragraph{Which directions to probe?}
+Random uses the same centre, signed step widths and projection as \ours{}. It samples six distinct nonzero vectors from $\{-1,0,1\}^3$ and multiplies each coordinate by its step width. Our primary estimate is the equally weighted difference in test success between \ours{} and Random. A paired 95\% interval entirely above zero would support an advantage. The other contrasts are exploratory. We resample runs and scenes as in the first comparison.
+
+Random can change several parameters at once, so the typical distance also changes. Two further controls match step length in scaled coordinates. Each picks one signed diagonal in each coordinate plane. Its companion is either opposite (Pairs) or perpendicular (Angles). Both operators probe six directions of length $\sqrt{2}$ before scaling. They share the first draw and the marginal distribution of the companion.
+
+\paragraph{Alternative starting conditions.}
+Warm gives Uniform the same preset on its first edit. It keeps the elite and adds the centre and six ordinary mutations of that centre. Later generations use Uniform. Free applies the signed coordinate edits to a feasible parent without imposing the route, tempo or nominal offsets. This changes several constraints jointly. Relaxed removes the requirement for \op{H} in the failure diagnosis used by Guided. All nine searches receive 768 evaluations. Fixed supplies a reference without search.
+
+\begin{table}[t]
+\caption{Success on the fresh test scenes (\%). Each search contributes 12 selected programs per task. Each Fixed program runs once on 128 scenes.}
+\label{tab:matched}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Insert & Hook & Mean\\
+\midrule
+\inputrows{same_rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{same_start.pdf}
+\caption{Validation trajectories in the matched experiment. The dashed reference scores Fixed on the same validation scenes without allowing its score to influence search. Markers at 192 evaluations show the first edited generation. Test outcomes appear separately in Table~\ref{tab:matched}.}
+\label{fig:matched}
+\end{figure*}
+

@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "charged": 221184,
+    "physical_search": 167736,
+    "test": 36864,
+    "repeat": 36864,
+    "diagnostics": 18432,
+    "search_hits": 53448,
+    "physical_study": 259896,
+    "dev": 16896,
+    "replay_mismatches": 0
+  },
+  "worker_seconds": {
+    "search": 37157.15193474572,
+    "test_and_diagnostics": 11990.717466843314,
+    "repeat": 7982.120529334992,
+    "dev": 3728.648585692048
+  },
+  "shared_bank": {
+    "prompt_tokens": 133440,
+    "completion_tokens": 7599,
+    "total_tokens": 141039,
+    "calls": 576,
+    "scaffolds": 72,
+    "seconds": 1355.9183887792751
+  }
+}

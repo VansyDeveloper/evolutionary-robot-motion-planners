@@ -1,0 +1,689 @@
+{
+  "blender": "4.5.14 LTS",
+  "source": "tool-win-uniform.blend",
+  "meshCount": 94,
+  "triangles": 197252,
+  "elementIds": [
+    "Base ring 0",
+    "Base ring 1",
+    "Base ring 2",
+    "Base ring 3",
+    "Bench body",
+    "Bolt 0",
+    "Bolt 1",
+    "Bolt 2",
+    "Bolt 3",
+    "Bolt 4",
+    "Bolt 5",
+    "Bolt 6",
+    "Bolt 7",
+    "Floor",
+    "Grid",
+    "Inlay -1.-1",
+    "Inlay -1.-2",
+    "Inlay -1.-3",
+    "Inlay -1.-4",
+    "Inlay -1.-5",
+    "Inlay -1.-6",
+    "Inlay -1.-7",
+    "Inlay -1.0",
+    "Inlay -1.1",
+    "Inlay -1.2",
+    "Inlay -1.3",
+    "Inlay -1.4",
+    "Inlay -1.5",
+    "Inlay -1.6",
+    "Inlay -1.7",
+    "Inlay 1.-1",
+    "Inlay 1.-2",
+    "Inlay 1.-3",
+    "Inlay 1.-4",
+    "Inlay 1.-5",
+    "Inlay 1.-6",
+    "Inlay 1.-7",
+    "Inlay 1.0",
+    "Inlay 1.1",
+    "Inlay 1.2",
+    "Inlay 1.3",
+    "Inlay 1.4",
+    "Inlay 1.5",
+    "Inlay 1.6",
+    "Inlay 1.7",
+    "Light seam",
+    "Seat -1.-1",
+    "Seat -1.-2",
+    "Seat -1.-3",
+    "Seat -1.-4",
+    "Seat -1.-5",
+    "Seat -1.-6",
+    "Seat -1.-7",
+    "Seat -1.0",
+    "Seat -1.1",
+    "Seat -1.2",
+    "Seat -1.3",
+    "Seat -1.4",
+    "Seat -1.5",
+    "Seat -1.6",
+    "Seat -1.7",
+    "Seat 1.-1",
+    "Seat 1.-2",
+    "Seat 1.-3",
+    "Seat 1.-4",
+    "Seat 1.-5",
+    "Seat 1.-6",
+    "Seat 1.-7",
+    "Seat 1.0",
+    "Seat 1.1",
+    "Seat 1.2",
+    "Seat 1.3",
+    "Seat 1.4",
+    "Seat 1.5",
+    "Seat 1.6",
+    "Seat 1.7",
+    "Table",
+    "Track X -1",
+    "Track X 1",
+    "Track Y -1",
+    "Track Y 1",
+    "cube",
+    "l_shape_tool",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_rightfinger"
+  ],
+  "meshes": [
+    {
+      "name": "panda_link0",
+      "elementId": "panda_link0",
+      "vertices": 58124,
+      "triangles": 20483
+    },
+    {
+      "name": "panda_link1",
+      "elementId": "panda_link1",
+      "vertices": 37254,
+      "triangles": 12516
+    },
+    {
+      "name": "panda_link2",
+      "elementId": "panda_link2",
+      "vertices": 37758,
+      "triangles": 12716
+    },
+    {
+      "name": "panda_link3",
+      "elementId": "panda_link3",
+      "vertices": 42425,
+      "triangles": 14233
+    },
+    {
+      "name": "panda_link4",
+      "elementId": "panda_link4",
+      "vertices": 43405,
+      "triangles": 14621
+    },
+    {
+      "name": "panda_link5",
+      "elementId": "panda_link5",
+      "vertices": 54634,
+      "triangles": 18327
+    },
+    {
+      "name": "panda_link6",
+      "elementId": "panda_link6",
+      "vertices": 63830,
+      "triangles": 21620
+    },
+    {
+      "name": "panda_link7",
+      "elementId": "panda_link7",
+      "vertices": 35655,
+      "triangles": 12082
+    },
+    {
+      "name": "panda_hand",
+      "elementId": "panda_hand",
+      "vertices": 22602,
+      "triangles": 7702
+    },
+    {
+      "name": "panda_leftfinger",
+      "elementId": "panda_leftfinger",
+      "vertices": 1848,
+      "triangles": 624
+    },
+    {
+      "name": "panda_rightfinger",
+      "elementId": "panda_rightfinger",
+      "vertices": 1848,
+      "triangles": 624
+    },
+    {
+      "name": "Workpiece",
+      "elementId": "cube",
+      "vertices": 152,
+      "triangles": 300
+    },
+    {
+      "name": "Hook",
+      "elementId": "l_shape_tool",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bench body",
+      "elementId": "Bench body",
+      "vertices": 152,
+      "triangles": 300
+    },
+    {
+      "name": "Light seam",
+      "elementId": "Light seam",
+      "vertices": 152,
+      "triangles": 300
+    },
+    {
+      "name": "Table",
+      "elementId": "Table",
+      "vertices": 152,
+      "triangles": 300
+    },
+    {
+      "name": "Floor",
+      "elementId": "Floor",
+      "vertices": 152,
+      "triangles": 300
+    },
+    {
+      "name": "Track Y -1",
+      "elementId": "Track Y -1",
+      "vertices": 8,
+      "triangles": 12
+    },
+    {
+      "name": "Track X -1",
+      "elementId": "Track X -1",
+      "vertices": 8,
+      "triangles": 12
+    },
+    {
+      "name": "Seat -1.-7",
+      "elementId": "Seat -1.-7",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-7",
+      "elementId": "Inlay -1.-7",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.-6",
+      "elementId": "Seat -1.-6",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-6",
+      "elementId": "Inlay -1.-6",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.-5",
+      "elementId": "Seat -1.-5",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-5",
+      "elementId": "Inlay -1.-5",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.-4",
+      "elementId": "Seat -1.-4",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-4",
+      "elementId": "Inlay -1.-4",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.-3",
+      "elementId": "Seat -1.-3",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-3",
+      "elementId": "Inlay -1.-3",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.-2",
+      "elementId": "Seat -1.-2",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-2",
+      "elementId": "Inlay -1.-2",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.-1",
+      "elementId": "Seat -1.-1",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.-1",
+      "elementId": "Inlay -1.-1",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.0",
+      "elementId": "Seat -1.0",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.0",
+      "elementId": "Inlay -1.0",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.1",
+      "elementId": "Seat -1.1",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.1",
+      "elementId": "Inlay -1.1",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.2",
+      "elementId": "Seat -1.2",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.2",
+      "elementId": "Inlay -1.2",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.3",
+      "elementId": "Seat -1.3",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.3",
+      "elementId": "Inlay -1.3",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.4",
+      "elementId": "Seat -1.4",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.4",
+      "elementId": "Inlay -1.4",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.5",
+      "elementId": "Seat -1.5",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.5",
+      "elementId": "Inlay -1.5",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.6",
+      "elementId": "Seat -1.6",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.6",
+      "elementId": "Inlay -1.6",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat -1.7",
+      "elementId": "Seat -1.7",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay -1.7",
+      "elementId": "Inlay -1.7",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Track Y 1",
+      "elementId": "Track Y 1",
+      "vertices": 8,
+      "triangles": 12
+    },
+    {
+      "name": "Track X 1",
+      "elementId": "Track X 1",
+      "vertices": 8,
+      "triangles": 12
+    },
+    {
+      "name": "Seat 1.-7",
+      "elementId": "Seat 1.-7",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-7",
+      "elementId": "Inlay 1.-7",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.-6",
+      "elementId": "Seat 1.-6",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-6",
+      "elementId": "Inlay 1.-6",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.-5",
+      "elementId": "Seat 1.-5",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-5",
+      "elementId": "Inlay 1.-5",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.-4",
+      "elementId": "Seat 1.-4",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-4",
+      "elementId": "Inlay 1.-4",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.-3",
+      "elementId": "Seat 1.-3",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-3",
+      "elementId": "Inlay 1.-3",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.-2",
+      "elementId": "Seat 1.-2",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-2",
+      "elementId": "Inlay 1.-2",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.-1",
+      "elementId": "Seat 1.-1",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.-1",
+      "elementId": "Inlay 1.-1",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.0",
+      "elementId": "Seat 1.0",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.0",
+      "elementId": "Inlay 1.0",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.1",
+      "elementId": "Seat 1.1",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.1",
+      "elementId": "Inlay 1.1",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.2",
+      "elementId": "Seat 1.2",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.2",
+      "elementId": "Inlay 1.2",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.3",
+      "elementId": "Seat 1.3",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.3",
+      "elementId": "Inlay 1.3",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.4",
+      "elementId": "Seat 1.4",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.4",
+      "elementId": "Inlay 1.4",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.5",
+      "elementId": "Seat 1.5",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.5",
+      "elementId": "Inlay 1.5",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.6",
+      "elementId": "Seat 1.6",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.6",
+      "elementId": "Inlay 1.6",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Seat 1.7",
+      "elementId": "Seat 1.7",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Inlay 1.7",
+      "elementId": "Inlay 1.7",
+      "vertices": 12,
+      "triangles": 20
+    },
+    {
+      "name": "Grid",
+      "elementId": "Grid",
+      "vertices": 2448,
+      "triangles": 1224
+    },
+    {
+      "name": "Base ring 0",
+      "elementId": "Base ring 0",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Base ring 1",
+      "elementId": "Base ring 1",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Base ring 2",
+      "elementId": "Base ring 2",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Base ring 3",
+      "elementId": "Base ring 3",
+      "vertices": 800,
+      "triangles": 1596
+    },
+    {
+      "name": "Bolt 0",
+      "elementId": "Bolt 0",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 1",
+      "elementId": "Bolt 1",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 2",
+      "elementId": "Bolt 2",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 3",
+      "elementId": "Bolt 3",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 4",
+      "elementId": "Bolt 4",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 5",
+      "elementId": "Bolt 5",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 6",
+      "elementId": "Bolt 6",
+      "vertices": 228,
+      "triangles": 452
+    },
+    {
+      "name": "Bolt 7",
+      "elementId": "Bolt 7",
+      "vertices": 228,
+      "triangles": 452
+    }
+  ],
+  "images": [],
+  "bounds": [
+    [
+      -80.0,
+      -80.0,
+      -0.5799999833106995
+    ],
+    [
+      80.0,
+      80.0,
+      0.6624695062637329
+    ]
+  ],
+  "cameras": [
+    "Hero",
+    "Bench",
+    "Plan",
+    "Detail",
+    "Grip"
+  ],
+  "errors": []
+}

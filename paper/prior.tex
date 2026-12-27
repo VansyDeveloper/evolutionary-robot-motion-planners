@@ -1,0 +1,13 @@
+\section{Related Work}
+
+\paragraph{Generating and selecting programs.}
+FunSearch and AlphaEvolve use executable evaluations to select code proposed by language models \citep{fun,alpha}. GigaEvo and ShinkaEvolve organise this process around populations of candidates \citep{giga,shinka}. A motion program introduces a source of ambiguity. A change in score can reflect an easier object pose. We therefore compare alternatives on the same set of poses and draw new training poses in each generation. We log every candidate, including unsuccessful ones.
+
+\paragraph{Specifying robot behaviour.}
+Code as Policies composes robot functions in code, while Voyager and ASPIRE address the reuse of skills \citep{cap,voy,asp}. Eureka evolves the reward used to train a controller \citep{eur}. RAPID draws on demonstrations, and RAX explores executable programs online \citep{rapid,rax}. Our primitives already encode grasp geometry, approach targets and inverse kinematics. This narrower interface lets us measure what an edit contributes when the robot can already reach the tool.
+
+\paragraph{Where spatial knowledge enters.}
+VoxPoser expresses manipulation goals through spatial value maps \citep{vox}. ReKep specifies relations between keypoints \citep{rekep}. Residual reinforcement learning adds a learned correction to a controller \citep{resid}. Here, a correction is a small displacement in a contact frame estimated from images. The same displacement applies to all scenes of a selected program, even though the frame moves with the scene.
+
+\paragraph{What local search buys.}
+Our signed probes resemble a poll step in derivative-free direct search \citep{kolda}. CMA-ES adapts a search distribution \citep{cma}, and MAP-Elites retains high performers across behavioural niches \citep{map}. We use a small fixed set of steps and retain one leader. Searching near a good initial setting may help regardless of the direction rule. To test that possibility, we give competing operators the same setting. We also compare opposite and orthogonal perturbations of equal length in scaled coordinates.

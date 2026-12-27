@@ -1,0 +1,15 @@
+__pycache__/
+*.log
+*.aux
+*.pyc
+*.blend1
+.vscode/
+.venv/
+node_modules/
+experiment/preview/
+lab/viewer.json
+lab/models/
+work/
+/experiment/PROTOCOL.md
+/matched/PROTOCOL.md
+/rebuilt-history/

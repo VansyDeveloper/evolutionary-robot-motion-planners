@@ -1,0 +1,19 @@
+{
+  "child": {
+    "ops": "PASCAHPFRW",
+    "y": -2,
+    "z": 0,
+    "grasp": 0,
+    "lift": 0,
+    "slow": 0,
+    "retry": false,
+    "servo": false
+  },
+  "text": "approach pick lift transfer approach stroke withdraw wait bias -2 0",
+  "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 14,
+    "total_tokens": 310
+  },
+  "seconds": 7.632233704440296
+}

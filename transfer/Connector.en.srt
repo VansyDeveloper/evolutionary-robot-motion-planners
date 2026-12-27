@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:02,950
+Two blades, with 0.5 mm of clearance on either side.
+
+2
+00:00:03,000 --> 00:00:05,550
+The robot grasps the plug and lifts it.
+The simulator records 20 control steps per second.
+
+3
+00:00:05,550 --> 00:00:07,050
+It approaches the socket.
+
+4
+00:00:07,050 --> 00:00:09,950
+Same duration, different offsets. Four times slower.
+Left, no shift. Right, a 0.472 mm shift from depth.
+
+5
+00:00:09,950 --> 00:00:14,950
+The grasp, route and motion time match.
+Both use the same initial configuration.
+
+6
+00:00:14,950 --> 00:00:16,400
+The hand still holds the plug at evaluation.
+
+7
+00:00:16,400 --> 00:00:18,650
+Final position error
+Left, 17.328 mm. Right, 0.444 mm.
+
+8
+00:00:18,650 --> 00:00:21,000
+Across 1,536 paired tests, success rose
+from 18.88% to 97.98% with correction.

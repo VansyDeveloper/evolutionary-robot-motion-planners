@@ -1,0 +1,281 @@
+{
+  "peg": {
+    "initial": [
+      9,
+      11,
+      6,
+      2,
+      1
+    ],
+    "uniform": {
+      "diagnostics": {
+        "binary_mismatches": 0,
+        "trace_mismatches": 0,
+        "servo_winners": 1,
+        "structural_changes": 5,
+        "vision": 0,
+        "ik": 5,
+        "native_only": 0,
+        "touches": 0,
+        "direct": 0,
+        "unexecuted_suffix": 64,
+        "successful_tag_carry": 159,
+        "tag_carry": 93,
+        "tag_acquire": 5,
+        "tag_exit": 11,
+        "successful_tag_exit": 15,
+        "tag_contact": 35,
+        "successful_tag_contact": 2
+      },
+      "edits": {
+        "acquire": 30,
+        "exit": 27,
+        "contact": 48,
+        "syntax": 31,
+        "carry": 39
+      },
+      "test": [
+        44,
+        39,
+        17,
+        41,
+        35
+      ],
+      "validation": [
+        22.5,
+        27.5,
+        36.25,
+        46.25,
+        51.25,
+        55.0
+      ]
+    },
+    "local": {
+      "diagnostics": {
+        "binary_mismatches": 0,
+        "trace_mismatches": 0,
+        "servo_winners": 0,
+        "structural_changes": 4,
+        "vision": 0,
+        "ik": 5,
+        "native_only": 0,
+        "touches": 0,
+        "direct": 0,
+        "unexecuted_suffix": 256,
+        "tag_carry": 186,
+        "successful_tag_carry": 129,
+        "tag_acquire": 5
+      },
+      "edits": {
+        "acquire": 10,
+        "carry": 111,
+        "exit": 8,
+        "contact": 13,
+        "syntax": 33
+      },
+      "test": [
+        25,
+        24,
+        20,
+        22,
+        38
+      ],
+      "validation": [
+        22.5,
+        35.0,
+        41.25,
+        46.25,
+        51.25,
+        55.0
+      ]
+    },
+    "guided": {
+      "diagnostics": {
+        "binary_mismatches": 0,
+        "trace_mismatches": 0,
+        "servo_winners": 1,
+        "structural_changes": 4,
+        "vision": 0,
+        "ik": 5,
+        "native_only": 0,
+        "touches": 0,
+        "direct": 0,
+        "unexecuted_suffix": 320,
+        "tag_carry": 155,
+        "successful_tag_carry": 97,
+        "tag_acquire": 5,
+        "successful_tag_exit": 26,
+        "successful_tag_contact": 4,
+        "tag_contact": 26,
+        "tag_exit": 7
+      },
+      "edits": {
+        "acquire": 12,
+        "carry": 106,
+        "exit": 8,
+        "contact": 17,
+        "syntax": 32
+      },
+      "test": [
+        31,
+        24,
+        20,
+        22,
+        30
+      ],
+      "validation": [
+        22.5,
+        43.75,
+        43.75,
+        48.75,
+        53.75,
+        53.75
+      ]
+    },
+    "guided_uniform_omit_one_pp": [
+      -14.0625,
+      -13.28125,
+      -20.3125,
+      -11.71875,
+      -17.1875
+    ]
+  },
+  "tool": {
+    "initial": [
+      45,
+      31,
+      31,
+      2,
+      2
+    ],
+    "uniform": {
+      "diagnostics": {
+        "binary_mismatches": 0,
+        "trace_mismatches": 0,
+        "servo_winners": 3,
+        "structural_changes": 4,
+        "vision": 0,
+        "ik": 1,
+        "native_only": 11,
+        "touches": 320,
+        "direct": 11,
+        "unexecuted_suffix": 256,
+        "tag_exit": 5,
+        "successful_tag_exit": 190,
+        "successful_tag_contact": 33,
+        "tag_contact": 28,
+        "tag_carry": 61,
+        "successful_tag_carry": 3
+      },
+      "edits": {
+        "acquire": 30,
+        "exit": 28,
+        "contact": 47,
+        "syntax": 31,
+        "carry": 39
+      },
+      "test": [
+        59,
+        45,
+        59,
+        60,
+        3
+      ],
+      "validation": [
+        37.5,
+        52.5,
+        65.0,
+        67.5,
+        70.0,
+        70.0
+      ]
+    },
+    "local": {
+      "diagnostics": {
+        "binary_mismatches": 0,
+        "trace_mismatches": 0,
+        "servo_winners": 0,
+        "structural_changes": 4,
+        "vision": 0,
+        "ik": 5,
+        "native_only": 10,
+        "touches": 320,
+        "direct": 10,
+        "unexecuted_suffix": 256,
+        "successful_tag_exit": 232,
+        "tag_contact": 39,
+        "tag_exit": 13,
+        "successful_tag_contact": 36
+      },
+      "edits": {
+        "acquire": 27,
+        "contact": 57,
+        "syntax": 32,
+        "exit": 24,
+        "carry": 35
+      },
+      "test": [
+        45,
+        62,
+        58,
+        60,
+        43
+      ],
+      "validation": [
+        37.5,
+        53.75,
+        63.75,
+        71.25,
+        82.5,
+        82.5
+      ]
+    },
+    "guided": {
+      "diagnostics": {
+        "binary_mismatches": 0,
+        "trace_mismatches": 0,
+        "servo_winners": 0,
+        "structural_changes": 4,
+        "vision": 0,
+        "ik": 4,
+        "native_only": 18,
+        "touches": 320,
+        "direct": 18,
+        "unexecuted_suffix": 256,
+        "successful_tag_exit": 234,
+        "tag_contact": 23,
+        "tag_exit": 17,
+        "successful_tag_contact": 46
+      },
+      "edits": {
+        "acquire": 27,
+        "contact": 54,
+        "syntax": 36,
+        "exit": 24,
+        "carry": 34
+      },
+      "test": [
+        45,
+        62,
+        57,
+        60,
+        56
+      ],
+      "validation": [
+        37.5,
+        52.5,
+        62.5,
+        70.0,
+        85.0,
+        85.0
+      ]
+    },
+    "guided_uniform_omit_one_pp": [
+      26.5625,
+      14.453125,
+      21.875,
+      21.09375,
+      0.390625
+    ]
+  }
+}

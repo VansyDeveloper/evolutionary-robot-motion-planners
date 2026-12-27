@@ -1,0 +1,11 @@
+stage,role,llm_calls,tokens,llm_seconds,simulation_episodes,simulation_elapsed_seconds
+initial_alphabet,discarded,88,20751,207.44,,
+second_prompt,discarded,88,28084,270.43,,
+warmup_bank,extra,8,1873,54.53,,
+shared_bank,primary,80,19353,600.83,,
+pose_reset,superseded,0,0,0,16320,371.74
+fresh_scene,primary,0,0,0,16320,626.95
+replay_and_initial,diagnostic,0,0,0,2560,134.09
+new_scenes,supplementary,0,0,0,1920,113.51
+rewrite,exploratory,10,3048,93.41,160,
+choose_edit,exploratory,10,3781,126.61,160,

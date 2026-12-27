@@ -1,0 +1,13 @@
+task,method,episodes,vision_error,missing_silhouette,empty_trace,ik_flag,native,strict
+peg,uniform,1536,1536,1536,1536,0,0,0
+peg,guided,1536,1536,1536,1536,0,0,0
+peg,paired,1536,1536,1536,1536,0,0,0
+peg,adaptive,1536,1536,1536,1536,0,0,0
+tool,uniform,1536,0,0,0,48,1282,1261
+tool,guided,1536,0,0,0,47,1187,1168
+tool,paired,1536,0,0,0,48,1154,1138
+tool,adaptive,1536,0,0,0,48,1235,1213
+poke,uniform,1536,0,0,0,17,1518,1518
+poke,guided,1536,0,0,0,18,1518,1518
+poke,paired,1536,0,0,0,17,1518,1518
+poke,adaptive,1536,0,0,0,17,1518,1518

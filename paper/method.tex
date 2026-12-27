@@ -1,0 +1,109 @@
+\section{Motion Programs and Measurements}
+
+\paragraph{Common execution interface.}
+We simulate a Franka Panda in ManiSkill3 \citep{mani} with CPU physics, a 20\,Hz control loop and two calibrated $640\times640$ RGB-D cameras. The controller reads colour, optical depth and joint encoders. It fits object silhouettes in the overhead image and estimates the socket opening from the oblique image. Known robot dimensions, camera geometry and task-specific motion targets form part of the controller. Inverse kinematics converts targets into joint commands. The evaluator alone uses exact poses, simulator object identities and contacts.
+
+\paragraph{Actions.}
+The string \op{ASC} moves above a source, descends and closes the gripper. The program can then lift above the source (\op{A}), travel above the goal (\op{H}), approach the start of contact (\op{P}), wait (\op{W}), execute the stroke (\op{F}), open (\op{O}) or withdraw (\op{R}). A program contains up to 14 instructions, five bounded integers, and optional retries and visual corrections. Contact offsets $(y,z)$ translate the approach and stroke laterally and vertically. The axial grasp offset $g$ shifts the grip along the implement and adjusts the corresponding targets. Changing $g$ therefore tests a coupled geometric change.
+
+\paragraph{Why these tasks?}
+Side insertion requires estimating an opening and aligning a moving tip within a small clearance. Pulling a distant cube requires routing a hook around the cube and maintaining contact through a tool. Pushing a cube with a rod adds a directional target and a requirement to stop within 50 ticks. Insertion and retrieval each allow 100 ticks. The different constraints make a single transport rule unlikely to be optimal everywhere.
+
+\paragraph{Strict success.}
+Insertion uses the simulator's terminal head-position test. Retrieval requires the cube to finish within 0.6\,m of the robot base in the horizontal plane. A push must end within 50\,mm of the target with a stationary arm. For both tool tasks, both fingers must touch the implement as it touches the cube on at least one physics substep. The robot must never touch the cube directly. Final cube height must be strictly between 12 and 35\,mm. Appendix~\ref{sec:exec} gives the exact predicates.
+
+\section{From stacking to tool use}
+\paragraph{Checking the simulator.}
+We used the same fixed pick-and-place program on \op{StackCube-v1} and \op{StackPyramid-v1}. Seed zero yielded one completed demonstration each (100 and 228 control ticks). These are checks of grasp and release. In an early replay, resetting poses alone yielded 63 different outcomes in 1,920 episodes. Rebuilding the scene for every episode eliminated these disagreements in the repeated check. We kept this reset rule throughout the subsequent comparisons.
+
+\paragraph{Repairing a program from feedback.}
+An initial comparison on insertion and retrieval used failure traces to choose where to edit. On supplementary scenes this rule scored 45.0\% versus 54.4\% for uniform mutation on insertion, but 81.9\% versus 65.9\% on retrieval. Both difference intervals included zero. In a supplementary probe, we returned the winning program, training successes and stage counts to Qwen. All ten free revisions compiled to the original program. Parents and revisions each succeeded 10 times in 80 trials. When required to select a change from a menu, the model picked the same direction in nine of ten cases. On a different set of paired scenes, the parents obtained 12 successes and their variants 13 out of 80. These small probes cannot rank prompting strategies. They motivated an explicit search over alternatives that would execute different actions.
+
+\paragraph{Changing the transport route.}
+We next compared four routes between closing the gripper and approaching the target. On each task we used 24 selected templates and 64 diagnostic scenes per template. We held the remaining program fields constant. Adding a lift and an overhead transfer together helped the hook clear the cube. The same combination performed poorly for insertion (Table~\ref{tab:routes}).
+
+\begin{table}[t]
+\caption{Success (\%) when changing transport only in the route experiment. Transfer moves above the destination. Both combines lift and transfer.}
+\label{tab:routes}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Task & Direct & Lift & Transfer & Both\\
+\midrule
+Insertion & 36.07 & 29.10 & 42.32 & 27.99\\
+Hook & 0.52 & 5.08 & 40.36 & 74.35\\
+Push & 99.74 & 99.74 & 99.74 & 99.74\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+An adaptive operator favoured routes that had worked in earlier generations. Its mean test success was 73.33\%, against 75.89\% for uniform mutation on the same split. The difference of $-2.56$ points had an adjusted interval of $[-7.65,+2.72]$. The interval spans zero. To test whether contact geometry and timing mattered more, we varied both on fresh training, validation and test scenes. Each stage has its own estimate.
+
+\section{Searching around contact settings}
+
+\subsection{Paired development experiments}
+
+We evaluated candidate settings on a dedicated set of configurations. Table~\ref{tab:pilot} reports two exploratory contrasts. We changed a single program field in each pair and reconstructed the same scene for both executions. Each row aggregates repeated use of 32 scenes. These data informed the operator and are excluded from the held-out comparison.
+
+\begin{table}[t]
+\caption{Matched development pairs. A gain turns a miss into a success. A loss is the reverse. All other pairs agree.}
+\label{tab:pilot}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Edit & Pairs & Gains & Losses\\
+\midrule
+Insert a pause before \op{F} & 768 & 104 & 9\\
+Shift the hook grasp by 8\,mm & 1,152 & 142 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For insertion, adding a three-tick wait to \op{ASCPF} raised success from 417 to 512 out of 768. This 150\,ms pause also lengthens the program. For the hook, moving the grasp parameter from 0 to $+8$\,mm in \op{ASCAHPF} raised success from 969 to 1,106 out of 1,152. Other timing and offset trials helped set the operating ranges. Across all three pilot grids we used 16,896 simulator episodes. We report this development cost separately from the per-search budget.
+
+\subsection{From a proposal to local edits}
+For the hook, the prompt asked the model to \emph{use a long L hook to pull a distant blue cube towards the robot base}. One actual response was \op{pick approach stroke wait bias -3 0}. The compiler expands \op{pick} into \op{ASC} and produces \op{ASCPFW} with a lateral offset of $-3$\,mm. Each trial starts with eight proposals, including one constrained proposal. We use Qwen2.5-Coder-7B-Instruct for this step and Python for subsequent proposals.
+
+In the first edited population, one slot retains the best initial candidate. The other seven use the task-specific recipe below. Every eligible parent provides the same core actions. The recipe determines the route, timing and first offsets, so most variation among model outputs disappears immediately. The retained original won none of these 72 first edited generations. None of the 72 final selections was an initial program from its trial. The unchanged programs occupied the elite slot in all 72 first edits and disappeared by the second edit. These counts do not establish what another initial generator would have achieved.
+
+We retain the training elite and take the highest-ranked program containing the ordered subsequence \op{ASC}, \op{P}, \op{F}. A constrained initial proposal guarantees eligibility. We keep those actions and reconstruct the intervening route and pause from Table~\ref{tab:prior}. This projection removes additional instructions, including any actions after the stroke.
+
+Let $u=(y,z,g)$ be the parent's offsets. Each task has a nominal centre $c$ and step widths $d$. For the first edited generation, set $v=c$. Subsequently, move the centre toward the parent within a per-coordinate bound,
+\[
+ v_j=c_j+\max(-d_j,\min(d_j,u_j-c_j)).
+\]
+Evaluate the repaired centre and each of the six programs $v\pm d_j e_j$, where $e_j$ denotes coordinate $j$. Together with the elite this uses eight slots. When the elite duplicates a member, spend the spare slot on a second insertion pause, a faster retrieval or an extra lift before a push. Selection uses the same ranking rule throughout. The search receives no fitted model of success and carries no statistics between trials.
+
+\begin{table}[t]
+\caption{Fixed priors. Offsets and step widths follow the order $(y,z,g)$ in mm. The hook adds 10\,mm clearance. Insertion adds two ticks per movement.}
+\label{tab:prior}
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Task & Skeleton & Centre & Step\\
+\midrule
+Insertion & \op{ASCPWF} & $(1,4,7)$ & $(1,1,3)$\\
+Hook & \op{ASCAHPF} & $(-3,1,8)$ & $(3,3,2)$\\
+Push & \op{ASCPF} & $(-2,0,0)$ & $(3,3,4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Design}
+
+\paragraph{Three-task comparison.}
+For each task we run 24 trials. Each starts with eight archived Qwen2.5-Coder-7B-Instruct proposals shared by all methods. Uniform samples edit sites across acquisition, transport, contact and exit. Guided uses the first violated manipulation rule and signed residuals to direct edits. Paired evaluates four transport routes on one template each generation after the first. \ours{} replaces the route block and remaining offspring with the contact operator. These comparisons estimate the effect of replacing the search procedure as a whole.
+
+\paragraph{Equal accounting.}
+Each generation scores eight programs on eight fresh configurations. The training winner receives 32 validation episodes on a fixed set for that trial. We rank candidates by success count, summed scalar progress, then fewer control ticks. The earliest candidate breaks exact ties. Eight generations cost $8(8\times8+32)=768$ evaluations. We charge every request. Identical program--scene pairs within a matched trial can reuse a deterministic result. Neither the cache nor another method's observations reach the search operator.
+
+\paragraph{Selection and test.}
+We retain the best validation winner per search. All 288 programs are frozen before testing. Each task has 128 new test configurations shared across trials and methods. Every selected program is evaluated on every configuration. Independent worker processes then replay the primary tests in reverse scene order with the methods interleaved. We compare every saved outcome and trace field except timing.
+
+\paragraph{Diagnostic controls.}
+In \emph{Reset}, we restore the selected program's $y,z,g$ to those of the first shared Qwen proposal while retaining its timing and commands. In \emph{Fixed}, we deploy the first repaired centre without any subsequent selection. Reset changes three coordinates together. Fixed measures performance with the same initial calibration and no further selection. Each intervention uses the same 128 held-out configurations. Neither can influence selection.
+
+\paragraph{Uncertainty.}
+We give equal weight to all three tasks. For each task, we resample the 24 trials and the 128 scenes independently with replacement, preserving method pairing. We use 20,000 crossed bootstrap replicates. We compare \ours{} with each of the three search controls. Two-sided Bonferroni-adjusted percentile intervals use $98\tfrac{1}{3}\%$ coverage per contrast. Other intervals are descriptive 95\% intervals. The analysis conditions on the three tasks and the archived bank.

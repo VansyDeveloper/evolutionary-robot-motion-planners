@@ -1,0 +1,1 @@
+{"name":"panda-motion-viewer","private":true,"version":"2.0.0","type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"three":"0.180.0","esbuild":"0.25.10","fflate":"0.8.2"}}

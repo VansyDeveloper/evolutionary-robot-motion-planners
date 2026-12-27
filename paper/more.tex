@@ -1,0 +1,68 @@
+\input{additional}
+
+\clearpage
+\section{Selecting routes with and without language feedback}
+\label{sec:routes}
+We allowed the proposal mechanism to change an executable route before any numerical search. For each task, six blocks started at \op{ASCPFW} with the numerical preset. All four sources had four chances to replace this route. The grammar was $\op{ASC}\,[\op{A}]\,[\op{H}]\,\op{P}\,[\op{W}]_{0:2}\,\op{F}\,[\op{W}]$. Brackets denote optional commands. A route can therefore have zero, one or two pauses before the working stroke, and one or none after it. This gives 24 distinct strings. Every proposal must differ from previous strings within a block and source.
+
+\paragraph{What the proposer sees.}
+Random samples uniformly without replacement. Blind sees the goal, instructions and previously tried strings. Score also sees their success counts. Trace additionally receives the number of failed attempts that hit the time limit, the median finger opening and the median signed approach errors in failed attempts with an observed approach. All three use Qwen2.5-Coder-7B-Instruct Q4\_K\_M with constrained decoding. The hook prompt specifies that the hook must go beyond the cube. The route, parameter bounds and task knowledge supplied to the search therefore limit what this comparison can establish.
+
+\paragraph{Allocation.}
+The starting program and four proposals each run on eight common configurations. The winner under the original rank advances. We then hold its route fixed and compare the centre and six signed numerical changes using eight other scenes. Each source spends 40 evaluations on route selection and another 56 for refinement. Both decisions are locked before testing. For task base $B$ equal to 35 or 36 million and block $i=0,\ldots,5$, the first two sets begin at $B+100i$ and $B+100i+20$. Test scenes start at $B+100000$. We resample six blocks and 64 scenes independently with replacement, keeping methods paired (20,000 draws, seed 2712096). These intervals are exploratory. Six blocks provide limited information about variation between searches.
+
+\begin{table}[!ht]
+\caption{Held-out successes out of 384 per task and source. Route uses only structural selection. Tuned adds 56 numerical evaluations. Within a row, the difference measures additional work. The last two columns compare equally funded tuned methods against the random proposer. Effects and paired 95\% intervals are in percentage points.}
+\label{tab:pilotroute}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& & & & \multicolumn{2}{c}{Tuned minus route} & \multicolumn{2}{c}{Tuned minus random}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Task & Source & Route & Tuned & Effect & Interval & Effect & Interval\\
+\midrule
+\inputrows{pilot_rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{case_route}
+
+\clearpage
+\section{Separating missing detections from unsuccessful actions}
+\label{sec:sensor}
+For each task we took the first locked Uniform and \ours{} programs of the matched experiment and the corresponding Fixed program. The three policies for a task are distinct. We used 64 new scenes per task starting at 33 and 34 million. No program was adjusted in this experiment. The results describe sensitivity within one set of policies. They are not averages over independent searches.
+
+\paragraph{What changed.}
+For each image we added independent Gaussian noise to positive depth values, reusing the same standard normal field at each noise level and for each method. Colour did not change. For the filtered condition we applied a $5\times5$ spatial median, rounded the result to the original millimetre grid and preserved the original mask of invalid pixels. The zero-noise filtered row measures the effect of the filter itself. Pixel noise does not capture missing returns, correlated depth errors, changes in lighting or uncertainty in calibration.
+
+\begin{table}[!ht]
+\caption{Each cell gives successes and missing detections, separated by a slash, on the same 64 scenes. The remainder are unsuccessful episodes with a detection. Raw and filtered inputs share noise. The socket has nominal clearance.}
+\label{tab:noise}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Uniform} & \multicolumn{2}{c}{Fixed} & \multicolumn{2}{c}{\ours{}}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Task & $\sigma$ (mm) & Raw & Filtered & Raw & Filtered & Raw & Filtered\\
+\midrule
+\inputrows{sensor_rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.319\linewidth]{../matched/camera/clean.png}\hfill
+\includegraphics[width=.319\linewidth]{../matched/camera/noisy.png}\hfill
+\includegraphics[width=.319\linewidth]{../matched/camera/filtered.png}\\
+\makebox[.319\linewidth]{Original, $1596.5$ px$^2$}\hfill
+\makebox[.319\linewidth]{2\,mm noise, $20$ px$^2$}\hfill
+\makebox[.319\linewidth]{Filtered, $1002$ px$^2$}
+\caption{The first mask passed to the peg detector for one stored overhead image (4100001, tick 10). The same crop shows pixels within 0.8\,mm of the estimated top surface. The largest contour area falls below the required 100 square pixels as the single region breaks into 84. Filtering leaves three regions. This illustration reuses a camera capture outside the stress test.}
+\label{fig:mask}
+\end{figure}
+
+\input{sensor_text}
+

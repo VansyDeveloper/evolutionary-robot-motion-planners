@@ -1,0 +1,251 @@
+{
+  "peg": {
+    "origins": {
+      "selected_is_fixed": 3,
+      "g1_includes_founder": 24,
+      "g1_won_by_founder": 0,
+      "g2_includes_founder": 0,
+      "g2_won_by_founder": 0,
+      "g3_includes_founder": 0,
+      "g3_won_by_founder": 0,
+      "g4_includes_founder": 0,
+      "g4_won_by_founder": 0,
+      "g5_includes_founder": 0,
+      "g5_won_by_founder": 0,
+      "g6_includes_founder": 0,
+      "g6_won_by_founder": 0,
+      "g7_includes_founder": 0,
+      "g7_won_by_founder": 0,
+      "final_initial_matches": 0
+    },
+    "variants_without_elites": 76,
+    "final_unique": 10,
+    "commands": {
+      "ASCPWF": 21,
+      "ASCPWWF": 3
+    },
+    "counts": {
+      "uniform": {
+        "slow_ge_2": 0,
+        "success": 1456,
+        "episodes": 3072,
+        "at_limit": 1280,
+        "limit_success": 638,
+        "no_F": 0,
+        "unfinished_tail": 768,
+        "tail_success": 369
+      },
+      "guided": {
+        "slow_ge_2": 1,
+        "success": 1515,
+        "episodes": 3072,
+        "at_limit": 1280,
+        "limit_success": 554,
+        "no_F": 0,
+        "unfinished_tail": 640,
+        "tail_success": 286
+      },
+      "paired": {
+        "slow_ge_2": 0,
+        "success": 1395,
+        "episodes": 3072,
+        "at_limit": 512,
+        "limit_success": 223,
+        "no_F": 0,
+        "unfinished_tail": 512,
+        "tail_success": 223
+      },
+      "calibrated": {
+        "slow_ge_2": 24,
+        "success": 2329,
+        "episodes": 3072,
+        "at_limit": 0,
+        "limit_success": 0,
+        "no_F": 0,
+        "unfinished_tail": 0,
+        "tail_success": 0
+      },
+      "fixed": {
+        "success": 2256,
+        "episodes": 3072,
+        "at_limit": 0,
+        "limit_success": 0,
+        "no_F": 0
+      },
+      "reset": {
+        "success": 425,
+        "episodes": 3072,
+        "at_limit": 0,
+        "limit_success": 0,
+        "no_F": 0
+      }
+    }
+  },
+  "tool": {
+    "origins": {
+      "selected_is_fixed": 0,
+      "g1_includes_founder": 24,
+      "g1_won_by_founder": 0,
+      "g2_includes_founder": 0,
+      "g2_won_by_founder": 0,
+      "g3_includes_founder": 0,
+      "g3_won_by_founder": 0,
+      "g4_includes_founder": 0,
+      "g4_won_by_founder": 0,
+      "g5_includes_founder": 0,
+      "g5_won_by_founder": 0,
+      "g6_includes_founder": 0,
+      "g6_won_by_founder": 0,
+      "g7_includes_founder": 0,
+      "g7_won_by_founder": 0,
+      "final_initial_matches": 0
+    },
+    "variants_without_elites": 39,
+    "final_unique": 7,
+    "commands": {
+      "ASCAHPF": 24
+    },
+    "counts": {
+      "uniform": {
+        "slow_ge_2": 0,
+        "success": 2548,
+        "episodes": 3072,
+        "at_limit": 2688,
+        "limit_success": 2233,
+        "no_F": 134,
+        "unfinished_tail": 2048,
+        "tail_success": 1707
+      },
+      "guided": {
+        "slow_ge_2": 0,
+        "success": 2591,
+        "episodes": 3072,
+        "at_limit": 2816,
+        "limit_success": 2391,
+        "no_F": 256,
+        "unfinished_tail": 2176,
+        "tail_success": 1851
+      },
+      "paired": {
+        "slow_ge_2": 0,
+        "success": 2204,
+        "episodes": 3072,
+        "at_limit": 2944,
+        "limit_success": 2108,
+        "no_F": 384,
+        "unfinished_tail": 2304,
+        "tail_success": 1709
+      },
+      "calibrated": {
+        "slow_ge_2": 0,
+        "success": 2838,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2838,
+        "no_F": 0,
+        "unfinished_tail": 0,
+        "tail_success": 0
+      },
+      "fixed": {
+        "success": 2808,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2808,
+        "no_F": 0
+      },
+      "reset": {
+        "success": 2640,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2640,
+        "no_F": 0
+      }
+    }
+  },
+  "poke": {
+    "origins": {
+      "selected_is_fixed": 0,
+      "g1_includes_founder": 24,
+      "g1_won_by_founder": 0,
+      "g2_includes_founder": 0,
+      "g2_won_by_founder": 0,
+      "g3_includes_founder": 0,
+      "g3_won_by_founder": 0,
+      "g4_includes_founder": 0,
+      "g4_won_by_founder": 0,
+      "g5_includes_founder": 0,
+      "g5_won_by_founder": 0,
+      "g6_includes_founder": 0,
+      "g6_won_by_founder": 0,
+      "g7_includes_founder": 0,
+      "g7_won_by_founder": 0,
+      "final_initial_matches": 0
+    },
+    "variants_without_elites": 36,
+    "final_unique": 7,
+    "commands": {
+      "ASCPF": 24
+    },
+    "counts": {
+      "uniform": {
+        "slow_ge_2": 0,
+        "success": 2972,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2972,
+        "no_F": 0,
+        "unfinished_tail": 0,
+        "tail_success": 0
+      },
+      "guided": {
+        "slow_ge_2": 0,
+        "success": 2975,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2975,
+        "no_F": 0,
+        "unfinished_tail": 0,
+        "tail_success": 0
+      },
+      "paired": {
+        "slow_ge_2": 0,
+        "success": 2921,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2921,
+        "no_F": 0,
+        "unfinished_tail": 0,
+        "tail_success": 0
+      },
+      "calibrated": {
+        "slow_ge_2": 0,
+        "success": 2988,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2988,
+        "no_F": 0,
+        "unfinished_tail": 0,
+        "tail_success": 0
+      },
+      "fixed": {
+        "success": 2904,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2904,
+        "no_F": 0
+      },
+      "reset": {
+        "success": 2904,
+        "episodes": 3072,
+        "at_limit": 3072,
+        "limit_success": 2904,
+        "no_F": 0
+      }
+    }
+  },
+  "wins_ties_losses_vs_fixed": [
+    59,
+    11,
+    2
+  ]
+}

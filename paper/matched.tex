@@ -1,0 +1,14 @@
+\input{controls}
+
+\paragraph{A calibrated start accounts for most of the difference.}
+Warm completes 783 more episodes than Uniform out of 3,072 paired comparisons ($+25.49$ points). The gap between \ours{} and Uniform is 857. The 74 additional successes over Warm give an exploratory difference of $+2.41$ points, interval $[+0.07,+4.88]$. Warm changes the first offspring population, so it also changes which programs can become parents. The effect of that intervention persists through later rounds.
+
+\paragraph{The two local rules differ by two successes.}
+On insertion, both \ours{} and Random succeed 1,194 times in 1,536 tests. On retrieval the counts are 1,446 and 1,448. Across tasks, 46 comparisons favour the signed steps and 48 favour Random. The primary difference is $-0.07$ points, with paired interval $[-1.17,+0.91]$. The data admit small advantages in either direction. Comparing opposite with perpendicular diagonals gives $-0.46$ points, interval $[-1.60,+0.42]$. Table~\ref{tab:matched-effects} reports all contrasts.
+
+\paragraph{A transfer rule has different effects across tasks.}
+Relaxing the requirement for overhead travel in Guided raises insertion success by 10.61 points and reduces retrieval success by 12.83 points. The hook estimate has a wide interval that includes zero. On insertion the count of episodes reaching the deadline falls from 1,152 to 512. The hook often needs to pass over the cube, while a direct approach can align the peg. The results are consistent with that distinction.
+
+\input{diagnostic_findings}
+\input{interpretation}
+

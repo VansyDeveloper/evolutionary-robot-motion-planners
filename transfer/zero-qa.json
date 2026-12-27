@@ -1,0 +1,17 @@
+{
+  "file": "zero.blend",
+  "blend_sha256": "c3c5c2e45a117cf404a776a929a260e1b34be38f8e23acea976a1091a8fc227d",
+  "source_sha256": "b8625f347b390d5d848df8ea99bcf2178f453be335389fb30b8c98d110b4911f",
+  "tracks": 13,
+  "steps": 158,
+  "samples": 2067,
+  "max_position_error_m": 0.0,
+  "max_angle_error_deg": 2.0773209379101157e-05,
+  "start": 117,
+  "active_view": "Contacts",
+  "projected_center": [
+    0.6838016510009766,
+    0.42401236295700073,
+    0.22831742465496063
+  ]
+}

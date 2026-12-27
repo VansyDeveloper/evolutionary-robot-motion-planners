@@ -1,0 +1,19 @@
+\section{Discussion}
+
+\paragraph{Program and controller.}
+The search chooses a path, displacements and timing before testing. At execution time the interpreter maps each command to the observed object pose. Warm measures the contribution of the starting settings under ordinary mutation.
+
+\paragraph{Cost of selection.}
+Fixed uses the calibrated setting without further simulation. Selection added 2.03 points on three tasks and 2.34 points $[-0.49,+5.27]$ on two. Reusing a selected program spreads its 768 evaluations over subsequent deployments.
+
+\paragraph{Ties in the route pilot.}
+In the route pilot, only eight fresh scenes guided the choice among seven neighbours. In 18 of 48 such decisions, every candidate had the same number of successes. Small changes in the progress score could change the winner. On the hook, a displacement of just 3\,mm produced disqualifying direct contact in one case (Appendix~\ref{sec:routes}). In the full search, the winner of each generation also competes on 32 validation scenes.
+
+\paragraph{Transfer to a two-pin connector.}
+We carried three command sequences from insertion and retrieval into \op{PlugCharger-v1} (Appendix~\ref{sec:plug}). Over four budgets the average difference between library and random starts was $+0.60$ points $[-1.56,+3.42]$. With the library the final programs succeeded on 97.98\% of 1,536 test assignments. In a follow-up with equal movement time, forcing their visual correction to zero reduced success to 18.88\%. The two-pin task depended on a small adjustment just before contact.
+
+\paragraph{Limits.}
+All tasks use known geometry and calibrated cameras. The source programs and some routes were available during development. The connector requires a new perception and motion adapter. Neither insertion test measures retention after release. Physical trials would also require checks on force and camera accuracy.
+
+\section{Conclusion}
+On new insertion and retrieval scenes, giving ordinary mutation the calibrated setting recovered 783 of the 857 net successes separating it from the full method. Several ways of exploring nearby settings performed similarly. Across these tests the important choices were the geometry of the starting grasp and what the robot could measure before making contact.

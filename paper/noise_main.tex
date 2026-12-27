@@ -1,0 +1,24 @@
+\paragraph{Where depth noise breaks the pipeline.}
+We locked three policies per task and repeated each on 64 new scenes. With the first selected insertion policy from \ours{}, clean measurements gave 52 successes. At 2\,mm of synthetic depth noise, the detector failed before motion on every scene. A spatial median followed by rounding to the original depth grid recovered 63 detections and 46 successful insertions. At 3\,mm the filter still recovered 61 detections, but only 12 episodes succeeded. A returned pose can itself be inaccurate. The distinction matters when deciding whether to edit the motion program or to revisit perception.
+
+\begin{table}[!ht]
+\caption{First matched \ours{} program for insertion, 64 scenes per row. SD is the noise standard deviation in mm. The three counts partition the outcomes. A miss here means an unsuccessful episode after detection.}
+\label{tab:partition}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rlrrr@{}}
+\toprule
+SD & Input & No detection & Miss & Success\\
+\midrule
+0 & Raw & 1 & 11 & 52\\
+1 & Raw & 1 & 10 & 53\\
+2 & Raw & 64 & 0 & 0\\
+2 & Filtered & 1 & 17 & 46\\
+3 & Filtered & 3 & 49 & 12\\
+5 & Filtered & 63 & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Socket dimensions.}
+With clean depth and unchanged control, reducing radial clearance from 3 to 1\,mm lowered successes from 52 to 5 on these same seeds. At 5\,mm there were 62. The environment changes both the physical opening and the accepted target region. These tests measure joint sensitivity to both changes (Appendix~\ref{sec:sensor}).
+

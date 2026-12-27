@@ -1,0 +1,441 @@
+{
+  "signature": "b7a5ce7f34a569ca56ecda47758d8da6a91bca309541f47faeadbfaad180125a",
+  "selection": "15a0bef91fd51a28a9675387f3e5c1f13a38d0ea414a2963ff654f3a6d6e5f13",
+  "counts": {
+    "train_queries": 3840,
+    "train_calls": 2492,
+    "train_seconds": 1584.0473,
+    "test_queries": 20160,
+    "test_calls": 3360,
+    "test_seconds": 2322.9282,
+    "repeat_queries": 840,
+    "repeat_calls": 140,
+    "repeat_seconds": 98.386,
+    "development": 249,
+    "timing_calls": 960,
+    "timing_queries": 1632,
+    "physical_total": 7201
+  },
+  "distinct_test_programs": 35,
+  "study_total": 845645,
+  "cells": 1536,
+  "curves": {
+    "library": [
+      1467,
+      1505,
+      1504,
+      1505
+    ],
+    "cold": [
+      1464,
+      1475,
+      1502,
+      1503
+    ],
+    "span": [
+      1458,
+      1503,
+      1502,
+      1503
+    ]
+  },
+  "contrasts": {
+    "library-cold": {
+      "20": {
+        "pp": 0.1953125,
+        "interval": [
+          -6.8359375,
+          7.6171875
+        ],
+        "better": 40,
+        "worse": 37
+      },
+      "40": {
+        "pp": 1.953125,
+        "interval": [
+          0.0,
+          6.25
+        ],
+        "better": 30,
+        "worse": 0
+      },
+      "60": {
+        "pp": 0.13020833333333331,
+        "interval": [
+          -0.26041666666666663,
+          0.6510416666666667
+        ],
+        "better": 3,
+        "worse": 1
+      },
+      "80": {
+        "pp": 0.13020833333333331,
+        "interval": [
+          -0.26041666666666663,
+          0.6510416666666667
+        ],
+        "better": 3,
+        "worse": 1
+      },
+      "average": {
+        "pp": 0.6022135416666667,
+        "interval": [
+          -1.5625,
+          3.41796875
+        ],
+        "better": 43,
+        "worse": 38
+      }
+    },
+    "library-span": {
+      "20": {
+        "pp": 0.5859375,
+        "interval": [
+          -6.8359375,
+          8.7890625
+        ],
+        "better": 46,
+        "worse": 37
+      },
+      "40": {
+        "pp": 0.13020833333333331,
+        "interval": [
+          0.0,
+          0.5208333333333333
+        ],
+        "better": 2,
+        "worse": 0
+      },
+      "60": {
+        "pp": 0.13020833333333331,
+        "interval": [
+          -0.26041666666666663,
+          0.6510416666666667
+        ],
+        "better": 3,
+        "worse": 1
+      },
+      "80": {
+        "pp": 0.13020833333333331,
+        "interval": [
+          -0.26041666666666663,
+          0.6510416666666667
+        ],
+        "better": 3,
+        "worse": 1
+      },
+      "average": {
+        "pp": 0.244140625,
+        "interval": [
+          -1.5950520833333333,
+          2.213541666666667
+        ],
+        "better": 49,
+        "worse": 38
+      }
+    },
+    "span-cold": {
+      "20": {
+        "pp": -0.390625,
+        "interval": [
+          -8.7890625,
+          7.6171875
+        ],
+        "better": 40,
+        "worse": 46
+      },
+      "40": {
+        "pp": 1.8229166666666667,
+        "interval": [
+          0.0,
+          6.0546875
+        ],
+        "better": 28,
+        "worse": 0
+      },
+      "60": {
+        "pp": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0
+      },
+      "80": {
+        "pp": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0
+      },
+      "average": {
+        "pp": 0.35807291666666663,
+        "interval": [
+          -2.1484375,
+          3.3203125
+        ],
+        "better": 40,
+        "worse": 46
+      }
+    },
+    "feedback": {
+      "pp": 78.515625,
+      "interval": [
+        69.20572916666666,
+        87.11100260416652
+      ],
+      "better": 1206,
+      "worse": 0
+    },
+    "fixed_feedback": {
+      "pp": 83.33333333333334,
+      "interval": [
+        76.04166666666666,
+        90.625
+      ],
+      "better": 1280,
+      "worse": 0
+    }
+  },
+  "final": {
+    "library": {
+      "n": 1536,
+      "success": 1505,
+      "ik": 0,
+      "unseen": 0,
+      "uncorrected": 29,
+      "deadline": 0
+    },
+    "cold": {
+      "n": 1536,
+      "success": 1503,
+      "ik": 0,
+      "unseen": 0,
+      "uncorrected": 31,
+      "deadline": 0
+    },
+    "span": {
+      "n": 1536,
+      "success": 1503,
+      "ik": 0,
+      "unseen": 0,
+      "uncorrected": 31,
+      "deadline": 0
+    },
+    "off": {
+      "n": 1536,
+      "success": 299,
+      "ik": 0,
+      "unseen": 0,
+      "uncorrected": 0,
+      "deadline": 0
+    },
+    "single": {
+      "n": 96,
+      "success": 94,
+      "ik": 0,
+      "unseen": 0,
+      "uncorrected": 2,
+      "deadline": 0
+    },
+    "fixedoff": {
+      "n": 96,
+      "success": 14,
+      "ik": 0,
+      "unseen": 0,
+      "uncorrected": 0,
+      "deadline": 0
+    }
+  },
+  "examples": {
+    "success": {
+      "block": 0,
+      "scene": 43000000,
+      "skill": {
+        "ops": "ASCAHPF",
+        "slow": 2,
+        "grasp": -3,
+        "servo": true
+      },
+      "result": {
+        "seed": 43000000,
+        "success": true,
+        "distance": 0.44411,
+        "angle": 0.0113578,
+        "steps": 158,
+        "ik": 0,
+        "vision": "",
+        "notes": [
+          [
+            "A",
+            80.0,
+            173
+          ],
+          [
+            "S",
+            80.0,
+            155
+          ],
+          [
+            "C",
+            26.98,
+            149
+          ],
+          [
+            "A",
+            26.99,
+            132
+          ],
+          [
+            "H",
+            26.99,
+            109
+          ],
+          [
+            "servo",
+            0.4719,
+            74
+          ],
+          [
+            "P",
+            26.99,
+            74
+          ],
+          [
+            "F",
+            26.97,
+            48
+          ]
+        ],
+        "relative": [
+          -0.009,
+          0.151,
+          -0.418,
+          11.358
+        ],
+        "trace": []
+      }
+    },
+    "failure": {
+      "block": 0,
+      "scene": 43000044,
+      "skill": {
+        "ops": "ASCAHPF",
+        "slow": 2,
+        "grasp": -3,
+        "servo": true
+      },
+      "result": {
+        "seed": 43000044,
+        "success": false,
+        "distance": 109.58543,
+        "angle": 0.7545414,
+        "steps": 149,
+        "ik": 0,
+        "vision": "",
+        "notes": [
+          [
+            "A",
+            80.0,
+            173
+          ],
+          [
+            "S",
+            79.95,
+            155
+          ],
+          [
+            "C",
+            0.0,
+            149
+          ],
+          [
+            "A",
+            0.0,
+            132
+          ],
+          [
+            "H",
+            0.0,
+            109
+          ],
+          [
+            "servo",
+            null,
+            83
+          ],
+          [
+            "P",
+            0.0,
+            83
+          ],
+          [
+            "F",
+            0.0,
+            57
+          ]
+        ],
+        "relative": [
+          -54.877,
+          35.404,
+          -88.0,
+          754.541
+        ],
+        "trace": []
+      }
+    }
+  },
+  "timing": {
+    "on_zero": {
+      "n": 1536,
+      "success_a": 1505,
+      "success_b": 290,
+      "better": 1215,
+      "worse": 0,
+      "pp": 79.1015625,
+      "interval": [
+        69.46614583333333,
+        87.890625
+      ]
+    },
+    "zero_off": {
+      "n": 1536,
+      "success_a": 290,
+      "success_b": 299,
+      "better": 42,
+      "worse": 51,
+      "pp": -0.5859375,
+      "interval": [
+        -3.2552083333333335,
+        1.8880208333333333
+      ]
+    },
+    "fixed_on_zero": {
+      "n": 96,
+      "success_a": 94,
+      "success_b": 12,
+      "better": 82,
+      "worse": 0,
+      "pp": 85.41666666666666,
+      "interval": [
+        78.125,
+        91.66666666666667
+      ]
+    },
+    "fixed_zero_off": {
+      "n": 96,
+      "success_a": 12,
+      "success_b": 14,
+      "better": 0,
+      "worse": 2,
+      "pp": -2.083333333333333,
+      "interval": [
+        -5.208333333333333,
+        0.0
+      ]
+    }
+  }
+}

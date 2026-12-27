@@ -1,0 +1,5 @@
+method,commands,seed,ticks,x_mm,y_mm,z_mm,radius_mm,success
+uniform,PASCHPF,4100001,100,-93.963,3.179,-2.541,18.823,0
+calibrated,ASCPWF,4100001,82,-0.915,2.291,0.498,18.823,1
+uniform,PASCHPF,4100056,100,0.508,1.004,0.261,19.177,1
+calibrated,ASCPWF,4100056,82,-48.83,2.996,3.002,19.177,0

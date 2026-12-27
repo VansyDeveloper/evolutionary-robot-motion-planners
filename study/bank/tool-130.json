@@ -1,0 +1,17 @@
+{
+  "task": "tool",
+  "scaffold": false,
+  "seed": 10001301,
+  "model_sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+  "prompt": "<|im_start|>system\nYou are a robotics programmer.<|im_end|>\n<|im_start|>user\nPlan a tabletop manipulation with a parallel-jaw robot. Start empty-handed.\nWrite a short sequence using only these instructions:\n- pick: approach source from above, descend to grip pose, and close fingers\n- lift: move to a safe height above the source\n- transfer: travel at height above the destination\n- approach: move to the starting gate of the contact stroke\n- stroke: move to the end of the contact stroke\n- withdraw: raise the gripper at the destination\n- wait: dwell\n- drop: open fingers\nUse each motion at most once to conserve time. Vertical clearance prevents collisions. Include the contact stroke. Do not return to the start.\nTask: Use a long L hook to pull a distant blue cube towards the robot base. The gate positions the low hook beyond the cube, the end sweeps back towards the base. Do not touch the cube with the fingers. Keep hold of the hook. End with bias followed by lateral and vertical corrections in mm, each -9 to 9. Use 0 for nominal.<|im_end|>\n<|im_start|>assistant\n",
+  "text": "pick approach lift transfer approach stroke withdraw wait bias -2 0",
+  "ops": "ASCPAHPFRW",
+  "y": -2,
+  "z": 0,
+  "seconds": 2.2572595654055476,
+  "usage": {
+    "prompt_tokens": 232,
+    "completion_tokens": 13,
+    "total_tokens": 245
+  }
+}

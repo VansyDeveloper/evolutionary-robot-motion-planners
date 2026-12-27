@@ -1,0 +1,29 @@
+{
+  "blend": "tool-win-uniform.blend",
+  "source": "tool-win-uniform.json",
+  "source_sha256": "adaf5a5d8e1455947c6574708f390343bdfffba5e563c0625fb4f624261a4dc8",
+  "blend_sha256": "d2c49f38c0a9ae653e7b125ef20dd825b4867c332cfb02c97a5434358784d45a",
+  "hz": 20,
+  "last_tick": 100,
+  "tracks": 13,
+  "samples": 1313,
+  "max_position_error_m": 0.0,
+  "max_angle_error_deg": 2.836790617393633e-05,
+  "detail_target_at_approach": [
+    0.713178813457489,
+    0.29861941933631897
+  ],
+  "visual_meshes": {
+    "panda_link0": "672626c2bbf38cd2ea28837e5dafdc2f264959761200177e9e256d532b9be4f9",
+    "panda_link1": "8376fac9a80cd04767a3749a723a68809c5b85fe34110f056e83b9c984c1f052",
+    "panda_link2": "bbab9909c2b0572d256cd60e6a9c1b63ca9b55047ac3da7124a99b8b1fe6b8fc",
+    "panda_link3": "f904d2d91255086a5706ca9c039cac62de4b7877b4a91b8ef387f461b9fa915b",
+    "panda_link4": "3e301a20f05f81d007741c2f8e199452a705ec4a489b729ff389ef14769c2283",
+    "panda_link5": "80d620e7d92b38a90a9ff2536e2d278cf2d0fa665f6bf4982e7069589b5cbb02",
+    "panda_link6": "20f04024218fdafdf41926143e9038b970e27f0c84f574d34c2dd05df6a7a74f",
+    "panda_link7": "a207703b9d6d28c186949619e5c424072ee8331b8d51d6256ace975816a94a15",
+    "panda_hand": "3c2de5514714f7f8232a51b008eadb2eb421d290bfdc7341e5a12887cb70b661",
+    "panda_leftfinger": "0a71d057c0afb3e8587129539ec4161b726cf55dcb8935c4e6094f2b13558ed3",
+    "panda_rightfinger": "0a71d057c0afb3e8587129539ec4161b726cf55dcb8935c4e6094f2b13558ed3"
+  }
+}

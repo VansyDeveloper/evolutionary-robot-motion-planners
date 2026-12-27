@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,xcolor}
+\definecolor{sea}{HTML}{006F63}
+\usepackage[hypertexnames=false,colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea]{hyperref}
+\usepackage[accepted]{icml2025}
+\hypersetup{pdfsubject={Independent robotics study for the MIPT internship exercise},pdfkeywords={robot manipulation, program search, simulation}}
+\makeatletter
+\renewcommand{\Notice@String}{Independent simulation study for an internship exercise. Typeset with the ICML 2025 template.}
+\newcommand{\inputrows}[1]{\@@input #1.tex }
+\makeatother
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Latin Modern Roman}}
+  \IfFontExistsTF{Consolas}{\setmonofont[Scale=0.93]{Consolas}}{\setmonofont{Latin Modern Mono}}
+\fi
+\icmltitlerunning{Evolving Robot Motion Programs}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\op}[1]{\texttt{#1}}
+\newcommand{\ours}{\textsc{Calibrated}}
+\input{values}
+\begin{document}
+\twocolumn[{
+\icmltitle{Evolving Robot Motion Programs\\[2pt]{\large What Does Search Add After Grasp Calibration?}}
+\hypersetup{pdftitle={Evolving Robot Motion Programs. What Does Search Add After Grasp Calibration?}}
+\begin{icmlauthorlist}
+\icmlauthor{Kristina}{lab}
+\end{icmlauthorlist}
+\icmlaffiliation{lab}{Independent simulation study, December 2026}
+\vskip .10in
+\begin{center}
+\includegraphics[width=.326\textwidth]{insert.jpg}\hfill
+\includegraphics[width=.326\textwidth]{hook.jpg}\hfill
+\includegraphics[width=.326\textwidth]{push.jpg}\\[-2pt]
+\makebox[.326\textwidth]{\small Side insertion}\hfill
+\makebox[.326\textwidth]{\small Hook retrieval}\hfill
+\makebox[.326\textwidth]{\small Rod push}
+\end{center}
+\vskip .06in
+}]
+{\let\thefootnote\relax\footnotetext{\textsuperscript{1}ManiSkill simulation study for the MIPT internship task. Code, programs, logs and videos accompany this report.}}
+\raggedbottom
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{intro}
+\input{method}
+\input{results}
+\clearpage
+\onecolumn
+\input{sources}
+\clearpage
+\appendix
+\input{appendix}
+\input{transfer}
+\end{document}

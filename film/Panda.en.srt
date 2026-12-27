@@ -1,0 +1,125 @@
+1
+00:00:00,500 --> 00:00:04,100
+Three tasks in ManiSkill3.
+Blender replays the recorded motion.
+
+2
+00:00:04,200 --> 00:00:09,850
+Insert a peg, retrieve a cube with a hook,
+then push a cube with a rod.
+
+3
+00:00:10,200 --> 00:00:16,850
+Which edits help a robot grasp
+an object and use it?
+
+4
+00:00:17,100 --> 00:00:20,950
+The arm uses two RGB-D views
+and joint encoders.
+
+5
+00:00:21,050 --> 00:00:24,950
+Uniform grasps the peg
+but misses the socket.
+
+6
+00:00:25,100 --> 00:00:30,000
+Qwen proposes eight programs.
+Each tries to pull a cube with the hook.
+
+7
+00:00:30,100 --> 00:00:34,900
+Two succeed five times in eight scenes.
+Progress and duration break ties.
+
+8
+00:00:35,050 --> 00:00:39,800
+The final program approaches
+the handle, descends and closes.
+
+9
+00:00:39,900 --> 00:00:44,900
+It lifts the tool, carries it over the cube,
+positions the hook and pulls.
+
+10
+00:00:45,100 --> 00:00:49,800
+The first edit retains one leader
+and adds a preset and six neighbours.
+
+11
+00:00:49,850 --> 00:00:54,950
+The search changes lateral and vertical
+offsets and where the fingers grip.
+
+12
+00:00:55,100 --> 00:00:59,900
+Each leader faces the same
+32 validation scenes in this run.
+
+13
+00:01:00,000 --> 00:01:04,900
+Generation four wins validation.
+It succeeds on 120 of 128 new scenes.
+
+14
+00:01:05,050 --> 00:01:10,150
+Side insertion requires the tip
+to reach the socket.
+
+15
+00:01:10,300 --> 00:01:14,350
+The final 42 ticks of each attempt
+share the same camera and scene.
+
+16
+00:01:14,400 --> 00:01:16,950
+Axial tip position at the end
+Uniform −94.0 mm, Calibrated −0.9 mm.
+
+17
+00:01:17,100 --> 00:01:22,700
+The robot must pull the cube
+without touching it directly.
+
+18
+00:01:22,800 --> 00:01:28,950
+Both fingers must touch the hook
+as it makes contact with the cube.
+
+19
+00:01:29,100 --> 00:01:34,700
+The rod pushes the cube
+towards the target.
+
+20
+00:01:34,800 --> 00:01:39,950
+At tick 50 the cube must be within
+50 mm and the arm must be still.
+
+21
+00:01:40,100 --> 00:01:44,450
+Three tasks, 24 runs per task,
+128 shared test scenes per task.
+
+22
+00:01:44,500 --> 00:01:49,150
+Calibrated scores 88.49%, 12.79 points
+above the Uniform search.
+
+23
+00:01:49,350 --> 00:01:52,000
+The preset alone accounts for
+992 extra successes over Uniform.
+
+24
+00:01:52,050 --> 00:01:55,000
+Search adds 187 over the preset,
+a gain of 2.03 percentage points.
+
+25
+00:01:55,100 --> 00:01:59,350
+The full system gains 1,179 successes
+over Uniform in 9,216 paired trials.
+

@@ -1,0 +1,15 @@
+\section{Introduction}
+What should a search change when a robot has picked up the right object but fails to use it? A peg may need a pause before insertion. A hook may need a different grasp so that the far end clears a block. Both changes can matter even when the high-level plan is correct.
+
+We built an interpreter and evaluator for robot programs in ManiSkill3 \citep{mani}. A program such as \op{ASCPWF} tells the arm to move above a peg, descend, close the gripper, approach the socket, wait, and insert. The interpreter computes targets from two camera views for each scene. The search changes the sequence and its parameters within a library of hand-designed geometric primitives.
+
+We began with stacking exercises, tested whether feedback could improve short programs, and compared transport routes. These experiments motivated a hypothesis for fresh scenes. Given equal search budgets, concentrating edits around task-specific grasp and approach settings will improve success over mutations distributed across a program. We then isolate the cost and value of local selection. What happens if ordinary mutation receives the same setting, or if we change only the directions of the probes?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{pipeline.pdf}
+\caption{How a candidate becomes a tested motion. Commands and numerical parameters enter the controller. Only the evaluator sees simulator state. Training responses guide edits. Validation selects a program before any test configuration is used.}
+\label{fig:method}
+\end{figure*}
+
+\input{prior}

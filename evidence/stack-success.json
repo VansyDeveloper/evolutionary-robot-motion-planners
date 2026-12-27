@@ -1,0 +1,82 @@
+{
+  "source": "warmup",
+  "program": {
+    "ops": "ASCAHPFOR",
+    "y": 0,
+    "z": 0,
+    "grasp": 0,
+    "lift": 0,
+    "slow": 0,
+    "retry": false,
+    "servo": false
+  },
+  "replay": {
+    "seed": 0,
+    "success": true,
+    "native": true,
+    "progress": 0.0,
+    "steps": 100,
+    "ik": 0,
+    "vision": "",
+    "notes": [
+      [
+        "A",
+        80.0,
+        1.7,
+        -5.6
+      ],
+      [
+        "S",
+        80.0,
+        0.7,
+        -2.7
+      ],
+      [
+        "C",
+        36.6,
+        0.0,
+        0.0
+      ],
+      [
+        "A",
+        36.6,
+        -1.4,
+        2.1
+      ],
+      [
+        "H",
+        36.6,
+        -0.5,
+        0.6
+      ],
+      [
+        "P",
+        36.6,
+        1.1,
+        -0.4
+      ],
+      [
+        "F",
+        36.6,
+        -0.0,
+        -0.8
+      ],
+      [
+        "O",
+        77.8,
+        0.0,
+        0.0
+      ],
+      [
+        "R",
+        79.2,
+        0.5,
+        106.3
+      ]
+    ],
+    "held": false,
+    "tool_contact": false,
+    "direct": false,
+    "seconds": 1.76311
+  }
+}

@@ -1,0 +1,204 @@
+\section{Execution and replication}
+\label{sec:exec}
+
+\paragraph{Observation boundary.}
+The table-frame camera centres are $(0,0.04,0.93)$ and $(0,-0.56,0.195)$\,m. The vertical fields of view are 1.18 and 0.86 radians. After wrist retraction, the controller segments coloured objects using optical depth and colour masks, fits oriented rectangles and infers the peg heading from the orange tip. A second view resolves the hole through an enclosed contour on the front wall. Calibration and target geometry are supplied. The detector discards the segmentation channel. After an approach, a fresh overhead image can supply a signed residual. Both cameras and the inverse kinematics routine are identical across arms. A failed view or motion remains in the denominator.
+
+\paragraph{Detecting the aperture.}
+The overhead mask locates the socket and estimates the normal to its front face. We unproject side-view pixels at depths between 0.45 and 1.12\,m. We keep points within 6\,mm of the estimated face and above 4\,mm from the table. At least 250 points must survive. We shift the plane by their median signed distance, close the binary mask with a $3\times 3$ kernel and find the largest enclosed contour above 135 square pixels. Rays through this contour intersect the fitted plane. The midpoint of the coordinate extrema estimates the centre. Occlusion and a missing silhouette can abort control. These heuristics assume a known colour palette and calibrated extrinsics.
+
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.252\linewidth]{../matched/camera/top.png}\hspace{5pt}%
+\includegraphics[width=.252\linewidth]{../matched/camera/side.png}\hspace{5pt}%
+\includegraphics[width=.252\linewidth]{../matched/camera/mask.png}
+\caption{Images at tick 10 of scene 4100001, recaptured before executing either program. Left to right, the overhead image locates the parts, the side view shows the inferred contour and centre, and the wall mask exposes the opening. The algorithm uses depth to infer the side contour. We added the highlights after inference.}
+\label{fig:eye}
+\end{figure}
+
+\paragraph{Kinematics and clocks.}
+A bounded solver uses up to 120 iterations with tolerance $10^{-4}$. It interpolates joint targets and uses Cartesian intermediate poses for short aligned strokes with a closed gripper. The five bounded parameters are lateral translation ($\pm25$\,mm), vertical translation ($\pm20$\,mm), axial grasp ($\pm22$\,mm), lift ($\pm55$\,mm) and extra movement duration ($\pm6$ ticks). During insertion, the nominal grip is 64\,mm behind the estimated centre. The interpreter shifts both the grasp and the subsequent contact targets in response to the axial parameter. The approach waypoint lies 23\,mm before the opening, accounting for the estimated peg half-length and grip location. The searched parameters adjust the default geometry.
+
+An insertion program begins with ten sensing ticks. The nominal durations for \op{A,S,C,H,P,W,F} are $10,10,6,18,14,3,17$ ticks. The hook changes approach and stroke to 11 and 21 ticks. The push uses five sensing ticks and durations of $5,5,4,6,5,2,9$ ticks. A short hold ends the first two tasks, while the push holds until the clock expires. Extra movement time changes the duration of moving actions only. An instruction can be cut short by the clock.
+
+\paragraph{Geometric assumptions.}
+The grasp parameter shifts a reference position along the object. For example, insertion uses $g-64$\,mm and the approach includes a further 23\,mm of clearance beyond the estimated half-length. The hook gate has lateral offset $-65$\,mm and height 33\,mm before adjustments. On a push, the rod starts at $g-73$\,mm and travels 107\,mm during the stroke. The hook handle mask accepts heights within 2.5\,mm of 50\,mm. The push rod requires blue to exceed red by 22 and green by 18 in the camera's 8-bit values, with height between 38 and 58\,mm. The files \op{program.py} and \op{vision.py} specify all thresholds. These task-specific settings limit transfer.
+
+\clearpage
+\paragraph{Success and selection.}
+Write $(x,y,z)$ for the peg head in the socket frame and $R$ for the aperture half-width. Native insertion requires $x\geq-0.015$\,m and $|y|,|z|\leq R$. The aperture half-width exceeds the peg half-width by 3\,mm. This endpoint test permits partial insertion. Retrieval uses horizontal distance strictly below 0.6\,m. Push uses horizontal distance strictly below 0.05\,m and maximum absolute arm joint speed at most 0.2\,rad/s, excluding fingers. Contact flags accumulate across all physics substeps. The additional simultaneous-contact check can be satisfied at any substep. The evaluator computes a secondary scalar from grasp and displacement for insertion and from contact and cube movement for the other tasks. It can influence selection only on ties in success count. A controller never receives this scalar during deployment.
+
+\section{Program generation and measurement checks}
+\paragraph{One perception check.}
+In Figure~\ref{fig:eye}, the enclosed contour has area 948 square pixels. The inferred centre projects to pixel $(363,298)$. After perception, we compared the estimate with the front opening centre computed from the archived pose and dimensions of the static fixture. Deviations along the socket axes were $(-0.45,+1.01,+0.35)$\,mm. This single replay illustrates the measurement. It cannot estimate accuracy on other configurations. The aperture front is distinct from the socket centre used for terminal scoring.
+\paragraph{Program generation and development.}
+The archived Qwen2.5-Coder-7B-Instruct Q4\_K\_M bank contains 576 responses (\PromptCount{} prompt tokens and \CompletionCount{} completion tokens, \ModelMinutes{} original generation minutes summed across calls). Each group of eight has one grammar-constrained scaffold and seven broader samples. Sampling used temperature 0.25 for the scaffold and 0.87 otherwise, top-$p$ of 0.95 and a cap of 96 completion tokens. All search methods in the three-task comparison start from this bank. The search loop makes no further model calls. The bank was available during development. Our conclusions concern transfer to new physical configurations given this bank.
+
+For both insertion and retrieval, the first two development grids use 32 scenes per task and grid. The last grid uses 128 scenes per task. The first two grids each evaluate 96 and 72 variants for insertion and retrieval, respectively. The third evaluates 24 per task. These data supported engineering choices. We excluded the development scenes from testing. The push settings used the earlier task design without a new calibration grid.
+
+\paragraph{Reproducibility.}
+For task index $j=0,1,2$ in the order insertion, hook and push, let $B=(4+j)10^6$. In trial $i=0,\ldots,23$ and generation $k=0,\ldots,7$, training uses $B+1000i+10k+\{0,\ldots,7\}$. Validation uses $B+1000i+\{500,\ldots,531\}$. Testing uses $B+100000+\{0,\ldots,127\}$ across trials. Development uses bases from 7.0 to 7.5 million. The search specification was fixed in advance. The selection file \op{experiment/locked.json} was sealed before testing. The package contains compressed episodes, a deterministic generator and an independent NumPy check. The bootstrap uses seed 17122026 and linear percentile interpolation.
+
+\paragraph{What a mutation can change.}
+Each offspring inherits a complete program, including numerical fields, a grasp retry flag and a visual correction flag. The normal tempo edit can add at most one tick in a single mutation. The calibrated insertion template immediately adds two ticks to each moving action, so the same timing can take several generations for an ordinary mutation to reach. Among the 24 selected insertion programs per method, none from Uniform, one from Guided and all 24 from the calibrated search have a tempo offset of at least two. These counts describe selection, not the full set of reachable programs.
+
+\paragraph{Local reachability.}
+At each later generation the centre may move at most one step from the nominal offset on each axis. A single probe can reach two steps on one axis, at most one on the other two. At a step width of 3\,mm the greatest displacement on that axis is 6\,mm from the preset. Search can alter both the contact frame and the time spent moving. It cannot change the inverse kinematics or the camera calibration.
+
+\paragraph{Use of AI tools.}
+Qwen generated the initial programs, the early feedback proposals and the constrained route samples in the separate pilot. Codex assisted with implementation, execution, data analysis, writing and visualisation. Python generated descendants in both full search comparisons. Contact and success measurements come from the simulator.
+
+\clearpage
+\section{Three-task trials and uncertainty}
+\label{sec:trials}
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.86\textwidth]{paired.pdf}
+\caption{Every selected program from the two main methods on the same 128 held-out configurations per task. Each connecting line joins the two programs from one trial. Markers at the same position indicate a tie in success count. A trial index refers to a particular bank group within each task.}
+\end{figure}
+
+\begin{table}[!h]
+\caption{Calibrated minus each search control in percentage points. The intervals here are descriptive 95\% intervals. The main text reports the family-adjusted intervals. Wins, ties and losses count trial-level differences across the 24 matched starts. The last two columns give the minimum and maximum after dropping one trial index. The average rows drop the same index in all tasks.}
+\centering
+\small
+\begin{tabular}{@{}llrr rrr rr@{}}
+\toprule
+Task & Control & Gap & Interval & Wins & Ties & Losses & Min. & Max.\\
+\midrule
+\inputrows{detail}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dependence.}
+Each of the 24 programs for a method is tested on the same scenes. The bootstrap independently draws trial multiplicities and scene multiplicities within each task. All arms use the same multiplicities for that task. We average the task estimates within each replicate. The sample size for generalization to tasks is three fixed tasks. Neither the repeated executions of a fixed controller nor the deterministic replay constitutes extra independent evidence.
+
+\clearpage
+\section{Execution diagnostics and computational cost}
+\label{sec:diag}
+
+\begin{table}[!h]
+\caption{Held-out episodes out of 3,072 per row. Strict and native count successes. Vision counts perception errors. IK counts episodes with a reported inverse-kinematics fault. No F counts episodes with no stroke in the trace. Direct counts any robot--cube contact. Limit counts episodes ending at the time limit. Omitted counts episodes with at least one unstarted command after clock exhaustion. These flags can overlap. Push deliberately fills its remaining time with a hold.}
+\centering
+\small
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Task & Method & Strict & Native & Vision & IK & No F & Direct & Limit & Omitted \\
+\midrule
+\inputrows{trace}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why logical and physical counts differ.}
+Generating and scoring 288 searches costs 221,184 evaluations. The matched scheduler reuses exactly \Reused{} results, keyed on task, trial, complete program and scene. It makes \SearchCalls{} simulator calls. A hit always consumes an evaluation. The primary tests add 36,864 actual calls, deployment interventions add 18,432 and reverse replay adds 36,864. These stages total \Physical{} simulator calls before the extra search audit, development and video recaptures. Testing and replay use no cache. The fixed centre corresponds to \FixedCopies{} distinct task--program pairs.
+
+\begin{table}[!h]
+\caption{Recorded worker time. Values sum elapsed durations over concurrent workers for each phase, excluding startup, queueing, reporting and media. These are aggregate worker-hours. The study used six low-priority workers on an existing shared instance.}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Phase & Simulator runs & Worker-hours \\
+\midrule
+Development & 16,896 & \DevHours \\
+Search and validation & \SearchCalls & \SearchHours \\
+Held-out evaluation and interventions & 55,296 & \TestanddiagnosticsHours \\
+Reverse-order replay & 36,864 & \RepeatHours \\
+Audit of cached requests & \Reused & \AuditHours \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification after selection.}
+The reverse-order replay reproduced all 36,864 primary episodes. In a separate audit we ran a fresh simulation for each cached request. The stored request indices link each observation to a single use in the original search. These checks reproduced every recorded outcome and trace field, excluding runtime. With the extra audit there were 313,344 executions, plus 16,896 development episodes and 12 camera recaptures. Neither audit contributes observations to the effect estimates.
+
+\paragraph{Reading the evidence.}
+The evaluator records strict and native success, the secondary progress score, elapsed ticks, detected faults, contacts and the controller's action trace. The archive stores every initial population, its descendants, parent indices, training rows, the validation winner and its validation evaluations. The independent script reconstructs selection and checks each test program against the validation record. An independent calculation on the same observations verifies estimates to within $10^{-12}$. 
+
+\paragraph{Scope of the visual evidence.}
+We select examples by a fixed rule. Among trials and then scenes in increasing order we take the first completed-stroke pair favouring each method when available. We fall back to a pair with the requested Calibrated outcome. Examples illustrate a motion. Only the complete test matrices support estimates of frequency. The demonstration replays measured body transforms at the control rate. Blender changes the colours, cameras and lighting. The simulator alone supplies the scores.
+
+\clearpage
+\section{From program proposal to executed motion}
+\label{sec:example}
+One archived response (\op{study/bank/tool-000.json}) reads
+\begin{quote}
+\op{pick approach stroke wait bias -3 0}
+\end{quote}
+The parser maps \op{pick} to \op{ASC} and the next three verbs to \op{PFW}. It creates \op{ASCPFW} with lateral offset $-3$\,mm and vertical offset zero. The initial \op{A} commands a move above the estimated source. The controller converts that target to a joint trajectory. This first proposal is one of eight candidates.
+
+The first retrieval search provides a complete example. A pair of candidates solved five of the eight training scenes in the first generation. The ranking selected \op{ASCAHPFRWO}. Its validation score was 23 out of 32. In generation two, the calibrated search selected a shorter program that retained the approach, grip, transfer and pull. Later generations adjusted the numerical parameters. The fourth generation first reached 30 validation successes. No later candidate outranked this selection.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+Generation & Evaluations & Train / 8 & Validation / 32 & $y$ & $z$ & $g$ & Instructions\\
+\midrule
+\inputrows{walkthrough}
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table lists the training winner at every generation. The last three numerical columns give offsets in millimetres. Several candidates attain the same validation success count. The ranking also compares progress and execution duration. Validation reuses the same 32 scenes. Only the locked fourth-generation program proceeds to the independent test, where it succeeds on 120 of 128 configurations.
+
+\begin{center}
+\includegraphics[width=.32\linewidth]{step1.jpg}\hfill
+\includegraphics[width=.32\linewidth]{step2.jpg}\hfill
+\includegraphics[width=.32\linewidth]{step3.jpg}\\
+\makebox[.32\linewidth]{Grip, tick 36}\hfill
+\makebox[.32\linewidth]{Approach, tick 75}\hfill
+\makebox[.32\linewidth]{Pull, tick 96}
+\end{center}
+
+In the recorded test scene (seed 5100010), the program first estimates the location of the implement. Its first \op{A} ends at tick 20, descent \op{S} at 30 and gripper closure \op{C} at 36. It lifts at tick 46 and completes transport at tick 64. The final two movements position the hook behind the cube and pull it inward. The evaluator checks the contact history and the terminal position after a short hold. The frames above show a Blender reconstruction of the simulator poses. Camera placement and colour are for display only.
+
+\paragraph{Reproducing the example.}
+The compressed records for retrieval trial zero are in \op{experiment/evidence.zip}. Each generation stores the population, ancestry, training evaluations, winner index and validation outcomes. The supplementary \op{lab/history.py} reconstructs all eight generations of all 72 calibrated searches. The timeline in \op{Lab.html} connects these records to playback for the three displayed test scenes.
+
+\clearpage
+\section{From the first simulation to the full execution count}
+\paragraph{Accounting across the project.}
+The recorded stages below support different questions. The first checks establish that changes to simulator state do not carry across executions. Route interventions isolate lift and transfer. The three-task comparison evaluates contact calibration on fresh scenes. Counting executions measures computational work. The same program can run several times in one configuration.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Recorded work & Simulator executions\\
+\midrule
+Initial reset implementation, excluded from comparisons & 16,320\\
+Fresh-scene comparison & 16,320\\
+Initial checks, replay and extra scenes & 4,480\\
+Two model feedback probes & 320\\
+Route search, validation and held-out tests & 258,048\\
+Route replay, interventions and depth perturbations & 73,728\\
+Preliminary contact grids & 16,896\\
+Contact search and validation, cache misses only & 167,736\\
+Contact tests and deployment checks & 55,296\\
+Reverse replay and independent checks of cached requests & 90,312\\
+\midrule
+Subtotal across these stages & 699,456\\
+\midrule
+Compatibility tests and repeats & 144\\
+Matched searches, validation and Fixed & 111,152\\
+Matched test and reverse replay & 18,620\\
+Route pilot, including tests & 4,848\\
+\inputrows{new_cost_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ledger counts 845,645 recorded simulator runs, including repeats and the initial run excluded after the scene reset check. In the three-task comparison each method has 9,216 test assignments. Within a task, 24 selected programs share 128 scenes.
+
+\paragraph{Starting from simple scenes.}
+The stacking demonstrations check the sequence of grasp, transfer and release. In the insertion task, a small error at the tip can cause a miss even when the body of the peg is well aligned. Retrieval couples grasp accuracy with routing a hook around the far side of an object. Pushing supplies a high-success reference with a short clock and little room for improvement.
+
+\paragraph{Generalisation to additional scenes.}
+On 1,920 supplementary episodes from the initial two-task comparison, Guided and Uniform scored 45.0\% and 54.4\% on insertion, and 81.9\% and 65.9\% on retrieval. The effect of Guided relative to Uniform changed sign across tasks. This motivated a comparison of transport routes on a separate set of scenes.
+
+\paragraph{Where to find the records.}
+The supplementary directory \op{evidence/} contains the initial cost ledger, both feedback probes, warm-up videos, the two early raw archives and the noise diagnostics. The script \op{evidence/replay.py} reconstructs both comparisons. The \op{experiment/} directory contains the calibration grids, frozen selections and compressed episode records for the three-task comparison. The script \op{matched/ledger.py} combines these counts with the new measurements. Recomputing the reported differences requires no model access.
+
+\input{extra_cost}
+
+\input{more}

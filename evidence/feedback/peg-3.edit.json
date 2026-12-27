@@ -1,0 +1,19 @@
+{
+  "child": {
+    "ops": "ASCPFROWASCA",
+    "y": -2,
+    "z": 0,
+    "grasp": 0,
+    "lift": 0,
+    "slow": 0,
+    "retry": false,
+    "servo": false
+  },
+  "text": "pick approach stroke withdraw drop wait pick lift bias -2 0",
+  "usage": {
+    "prompt_tokens": 287,
+    "completion_tokens": 13,
+    "total_tokens": 300
+  },
+  "seconds": 6.744909611530602
+}

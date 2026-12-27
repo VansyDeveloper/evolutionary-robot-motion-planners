@@ -1,0 +1,33 @@
+\clearpage
+\section{Matched operators on new configurations}
+\label{sec:controls}
+\paragraph{Allocation and pairing.}
+For task bases $B$ of 31 and 32 million, runs $0,\ldots,11$ use the original training and validation offsets. Test seeds start at $B+100000$. Each method sees the same 128 test scenes per task. Identical programs share one indexed result. A single Fixed outcome per task and scene enters all 12 paired differences.
+
+\begin{table}[!ht]
+\caption{Paired differences in success on new scenes. Each column pair gives the estimate in percentage points and a 95\% crossed bootstrap interval. The first row, averaged across the two tasks, is the primary contrast. Other intervals are exploratory.}
+\label{tab:matched-effects}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Insertion} & \multicolumn{2}{c}{Retrieval} & \multicolumn{2}{c}{Equal task weights}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Contrast & Effect & Interval & Effect & Interval & Effect & Interval\\
+\midrule
+\inputrows{effects_rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Selection.}
+Eight archived proposals initialise each population. Subsequent populations retain the elite. Only at the first edit, Warm fills the other slots with the centre and six distinct ordinary mutations. Within each coordinate plane, Pairs negates both signs of the first draw. Angles negates one sign uniformly. The resulting probes have the same marginal law. Duplicates of the elite use the usual timing fallback. The earlier Paired operator tested four transport routes.
+
+\paragraph{Reconstructing the decision.}
+Each candidate has eight training observations. Each winner receives 32 validation trials. We reconstruct all 216 choices and the paired estimates independently, including interval endpoints (20,000 resamples, seed 27122026). No test outcome enters the choice.
+
+\paragraph{Machine dependence.}
+On a system with an RTX 3090 and CPU physics, all 48 preflight outcomes and durations agreed with the earlier machine. Twelve secondary progress scores and one instruction trace changed. Two further repeats agreed locally except for runtime. Because progress can break ties, we ran every method of this comparison on that machine.
+
+\input{measured_controls}
+

@@ -1,0 +1,101 @@
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{curves.pdf}
+\caption{Best validation success so far, averaged across 24 starts per task. The first point is the common initial population. At 192 evaluations the first edited generation has completed validation. The repeated use of validation scenes favours selection of high scores. Tables~\ref{tab:rates} and~\ref{tab:effects} use separate configurations.}
+\label{fig:curves}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Strict success on new scenes (\%). Each task column contains 3,072 episodes per row. The mean weights tasks equally. The last two rows are deployment checks.}
+\label{tab:rates}
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & Insert & Hook & Push & Mean \\
+\midrule
+\inputrows{rates}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{The first edit accounts for most of the rise.}
+The four methods start at 48.70\% mean validation success. The first calibrated generation raises this to 89.06\% (Figure~\ref{fig:curves}). The remaining six generations bring it to \CalibratedValidation\%. Uniform reaches \UniformValidation\% after the same 768 evaluations. The gap between the first two points motivates the separate check of the fixed centre below.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{uniform.jpg}\\[-1pt]
+\small Uniform \quad \op{PASCHPF} \quad 100 ticks \quad $x=-94.0$\,mm
+\end{minipage}\hfill
+\begin{minipage}{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{calibrated.jpg}\\[-1pt]
+\small Calibrated \quad \op{ASCPWF} \quad 82 ticks \quad $x=-0.9$\,mm
+\end{minipage}
+\caption{Insertion on scene 4100001, trial zero. Blender reconstructs both terminal poses from the same viewpoint. The simulator measures axial tip position $x$ relative to the socket centre.}
+\label{fig:motion}
+\end{figure*}
+
+\paragraph{The full method gains 1,179 successes.}
+Across the three tasks, \ours{} succeeds in 8,155 of 9,216 episodes on new configurations. Uniform succeeds in 6,976. The difference is \UniformGain{} percentage points (Tables~\ref{tab:rates} and~\ref{tab:effects}). The three adjusted intervals exclude zero. Dropping any one matched start index across tasks leaves the gap to Uniform between \UniformMin{} and \UniformMax{} points. Appendix~\ref{sec:trials} shows the paired outcomes.
+
+\begin{table}[t]
+\caption{Mean difference in percentage points, subtracting each comparator from \ours{}. The first three rows use multiplicity-adjusted intervals. The last two use descriptive 95\% intervals.}
+\label{tab:effects}
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Comparator & Difference & Interval \\
+\midrule
+\inputrows{contrasts}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Insertion contributes most of the gain.}
+On insertion, the selected programs disagree on 1,163 paired executions. In 1,018 of these, only \ours{} succeeds. In 145, only Uniform succeeds. The net 873 extra insertions account for 74\% of the 1,179 additional successes across all tasks. The retrieval gain is 290 episodes. Both tasks favour \ours{} in all 24 starts. Push adds 16 successes. Its interval of \PushInterval{} points includes zero.
+
+\paragraph{Resetting the offsets costs the most on insertion.}
+Restoring the three original offsets while preserving the selected route and timing reduces mean success to \ResetRate\%. Insertion is particularly sensitive. Only 425 of 3,072 insertions succeed after this reset, compared with 2,329 before it. This intervention estimates the joint effect of replacing three parameters in selected programs. It does not isolate a single coordinate or the effect of performing the search.
+
+\paragraph{Selection adds 187 successes.}
+Fixed succeeds 7,968 times. The difference from Uniform is 992 successes, or 84.1\% of the overall gain. Selecting programs around these settings adds a further 187 successes ($+2.03$ points). The descriptive 95\% interval runs from $+0.05$ to $+4.10$ points. This is an arithmetic decomposition on shared scenes. The two increments need not transfer to other calibrations. Table~\ref{tab:local} separates the tasks. Insertion drives the overall improvement over Uniform, yet pushing accounts for the largest increment over Fixed. A starting push setting can be worse than Uniform even when the selected push program performs well.
+
+\begin{table}[t]
+\caption{Calibrated minus Fixed on new scenes. The 95\% intervals describe paired differences in percentage points. Each task has 3,072 paired observations.}
+\label{tab:local}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Task & Net successes & Points & Interval\\
+\midrule
+Insertion & 73 & $+2.38$ & $[-2.96,+7.88]$\\
+Hook & 30 & $+0.98$ & $[-0.07,+2.67]$\\
+Push & 84 & $+2.73$ & $[+0.62,+5.50]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Behaviour on individual scenes}
+\paragraph{Where time runs out.}
+The selected insertion programs use one pause in 21 starts and two in the other three. All finish before the 100-tick limit. Uniform and Guided each reach the limit 1,280 times, including 638 and 554 successful insertions respectively. Guided treats a missing overhead transfer as a possible transport failure, although a direct path may work. A transfer takes 18 nominal ticks. The stroke begins in all 3,072 Guided insertions. In run zero, \op{ASCAHPF} finishes its stroke at tick 95. The selected \op{ASCPWF} uses two extra ticks per movement but finishes its stroke at 78. Some later actions remain unstarted in 640 cases, including 286 successes. Thus, a timeout alone cannot diagnose a failed insertion.
+
+\paragraph{A reversal on the same pair of programs.}
+Figure~\ref{fig:motion} shows a case where lateral alignment alone would be misleading. Both tips finish within 3.2\,mm of the socket axis in each transverse coordinate. The task also requires $x\geq-15$\,mm. Uniform leaves the tip near the entrance, while the calibrated program comes within a millimetre of the centre along the insertion axis. The same programs reverse order on scene 4100056. Uniform reaches $x=+0.5$\,mm, while \ours{} stops at $-48.8$\,mm. 
+
+\paragraph{Remaining errors.}
+In 743 calibrated insertion episodes, the program executes the final stroke but the head ends outside the accepted region. On retrieval, 211 of the 234 misses lack simultaneous grip and tool--cube contact. Seven involve direct contact, and 16 miss the terminal condition despite valid contact. The native retrieval score alone would count seven additional successes. The push programs establish valid contact in every episode, but 84 pushes miss the terminal condition. Appendix~\ref{sec:diag} gives the full diagnostics.
+
+\paragraph{Most selections change the preset.}
+Excluding elite copies, the 1,344 post-initial slots per task contain only 76 distinct newly proposed programs for insertion, 39 for retrieval and 36 for pushing. The final insertion policies include ten distinct programs. Retrieval and pushing each yield seven. All 24 selected retrieval programs use the same command sequence, as do the 24 push programs. Within each of these two tasks, the selected programs differ in their numerical parameters. For three of the insertion searches, the final program is identical to the fixed centre. In the other 69 searches a different program wins validation. Compared with Fixed on the same test scenes, the selected programs improve the success count in 59 runs, tie in 11 and lose in two. These counts share scenes within tasks.
+
+\paragraph{Sensitivity to depth.}
+In the route experiment, we perturbed positive depth readings with independent Gaussian noise of standard deviation 2\,mm. All 6,144 noisy insertion episodes across the four route-stage methods ended with a missing silhouette before a command ran. The other tasks logged no missing silhouettes. These trials motivated a separate test of the depth estimator with locked programs.
+
+
+\input{matched}

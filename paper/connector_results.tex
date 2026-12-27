@@ -1,0 +1,44 @@
+\clearpage
+\section{What helped at the connector?}
+\label{sec:plugresults}
+\begingroup\setlength{\intextsep}{6pt}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.855\linewidth]{connector.pdf}
+\caption{Left, 30 out of 32 development images yielded an estimate. All 30 had the correct sign, with mean absolute error 0.068\,mm and maximum 0.197\,mm. Right, validation incumbents evaluated on held-out scenes. Points near 98\% overlap. Each method uses the same visual adjustment.}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Test success (\%) over 16 search blocks and 96 configurations at each budget. The last columns show Library minus Cold in percentage points. The preselected comparison is the mean of the four paired differences using unrounded rates.}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Evaluations & Library & Cold & Span & Difference & 95\% interval\\
+\midrule
+\inputrows{connector_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Choice of initial programs.}
+Library finished with 1,505 successes, compared with 1,503 for both Cold and Span. Across budgets the mean difference from Span was $+0.24$ points $[-1.60,+2.21]$. Ten of 16 final Library choices retained the hook sequence. Its nominal version already solved 94 of 96 scenes.
+
+\begin{table}[!ht]
+\centering
+\caption{Removing visual correction and its nine-tick adjustment. Each comparison reuses the same initial configurations. The fixed program is \op{ASCAHPF} with nominal grasp and speed.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Program & Adjusted & Stage removed & Difference (pp) & 95\% interval\\
+\midrule
+\inputrows{adjustment_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Is extra time sufficient?}
+After observing the removal effect we ran a time-matched control. We kept perception and the same nine-tick command, setting the requested offset to zero. If estimation failed, both versions skipped the adjustment. All paired durations matched. The selected programs achieved 290/1,536 (18.88\%) with zero offset, giving a corrected advantage of $+79.10$ points $[+69.47,+87.89]$. A neutral command alone changed success by $-0.59$ points $[-3.26,+1.89]$ relative to omitting that stage. The fixed routine solved 12/96 with a neutral command. This comparison is exploratory on the same test scenes.
+
+\paragraph{Dependence and diagnostics.}
+We drew 20,000 paired bootstrap samples over blocks and configurations independently, preserving all four budgets within each cell. For fixed programs only scene weights matter. No final search encountered missing overhead detections, inverse-kinematics faults or a time limit. The two-blade estimate was missing in 29/1,536 (1.89\%) Library cases and 31/1,536 (2.02\%) each for Cold and Span.
+\endgroup

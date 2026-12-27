@@ -1,0 +1,16 @@
+{
+  "signature": "8a7460344309c155b4cb018771506883eb688930ac883720499ecdc0e4ec7b3b",
+  "selection": "e84a2f5894204b27ba0fb5f3c92a70f21766c426213a735be49d6ce2e62bac85",
+  "counts": {
+    "train_calls": 111152,
+    "train_seconds": 57578.97249999999,
+    "search_queries": 165888,
+    "fixedval_queries": 768,
+    "test_calls": 17920,
+    "test_seconds": 9764.352099999995,
+    "test_queries": 27904,
+    "reverse_calls": 700,
+    "reverse_seconds": 359.4936000000001,
+    "reverse_queries": 1090
+  }
+}

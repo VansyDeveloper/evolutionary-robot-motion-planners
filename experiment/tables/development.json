@@ -1,0 +1,32 @@
+{
+  "peg": {
+    "configurations": 24,
+    "scenes": 32,
+    "pairs": 768,
+    "baseline": 417,
+    "edited": 512,
+    "gained": 104,
+    "lost": 9,
+    "tied": 655,
+    "before": 0.54296875,
+    "after": 0.6666666666666666,
+    "delta": 0.12369791666666667,
+    "scenes_helped": 12,
+    "scenes_hurt": 4
+  },
+  "tool": {
+    "configurations": 36,
+    "scenes": 32,
+    "pairs": 1152,
+    "baseline": 969,
+    "edited": 1106,
+    "gained": 142,
+    "lost": 5,
+    "tied": 1005,
+    "before": 0.8411458333333333,
+    "after": 0.9600694444444444,
+    "delta": 0.1189236111111111,
+    "scenes_helped": 9,
+    "scenes_hurt": 1
+  }
+}

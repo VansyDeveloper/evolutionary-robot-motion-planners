@@ -1,0 +1,21 @@
+{
+  "seed": 4100001,
+  "tick": 10,
+  "input_sha256": "2fbc16fc01cf8acb22e3ae1e2652f997680ee93f8a239d5f7cffe8d07ede32eb",
+  "projected_pixel_xy": [
+    363,
+    298
+  ],
+  "centre_estimate_m": [
+    0.05017639613532184,
+    0.24899115487133416,
+    0.1254626576582785
+  ],
+  "contour_area_px2": 948.0,
+  "enclosing_rectangle_xywh": [
+    348,
+    281,
+    30,
+    35
+  ]
+}

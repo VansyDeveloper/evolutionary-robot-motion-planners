@@ -1,0 +1,29 @@
+{
+  "clean": {
+    "scene": 4100001,
+    "tick": 10,
+    "minimum_area": 100,
+    "area_px2": 1596.5,
+    "pixels": 1682,
+    "regions": 1,
+    "rejection": ""
+  },
+  "noisy": {
+    "scene": 4100001,
+    "tick": 10,
+    "minimum_area": 100,
+    "area_px2": 20.0,
+    "pixels": 521,
+    "regions": 84,
+    "rejection": "missing silhouette"
+  },
+  "filtered": {
+    "scene": 4100001,
+    "tick": 10,
+    "minimum_area": 100,
+    "area_px2": 1002.0,
+    "pixels": 942,
+    "regions": 3,
+    "rejection": ""
+  }
+}
